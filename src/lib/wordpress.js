@@ -19,7 +19,12 @@ export async function fetchPosts(page = 1, perPage = 6, categoryId = null) {
       url += `&categories=${categoryId}`;
     }
     
-    const response = await fetch(url);
+    const response = await fetch(
+      url,
+      typeof window === 'undefined'
+        ? { next: { revalidate: 300 } }
+        : { cache: 'no-store' }
+    );
     
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -350,71 +355,196 @@ export async function fetchPostBySlug(slug) {
 }
 
 /**
+ * Strip HTML tags and collapse whitespace for plain-text fields.
+ */
+function stripHtml(html = '') {
+  return String(html)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&#8217;/g, "'")
+    .replace(/&#8211;/g, '–')
+    .replace(/&#8212;/g, '—')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function wordCount(text = '') {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * Build a 6–15 word alt when CMS alt_text is missing.
+ * Prefer CMS-provided alt_text whenever it is present.
+ */
+export function buildBlogImageAlt({ title, category, imageAlt } = {}) {
+  const fromCms = stripHtml(imageAlt || '');
+  if (fromCms && wordCount(fromCms) >= 4) {
+    return fromCms;
+  }
+
+  const cleanTitle = stripHtml(title || 'property compliance');
+  const topic = cleanTitle.split(/\s+/).slice(0, 8).join(' ');
+  const cat =
+    category && !/^uncategorized$/i.test(category)
+      ? category
+      : 'NYC property';
+
+  let alt = `${cat} article covering ${topic}`;
+  let words = alt.split(/\s+/).filter(Boolean);
+  if (words.length > 15) {
+    alt = words.slice(0, 15).join(' ');
+    words = alt.split(/\s+/);
+  }
+  if (words.length < 6) {
+    alt = `${alt} for New York City buildings`;
+  }
+  return alt;
+}
+
+/**
+ * Extract featured image URL, dimensions, alt, and optional focal point from WP post.
+ * Target display master: 1200×675 (16:9).
+ */
+function extractFeaturedImage(wpPost) {
+  const fallback = WORDPRESS_CONFIG.DEFAULTS.FEATURED_IMAGE_FALLBACK;
+  const media = wpPost._embedded?.['wp:featuredmedia']?.[0];
+  const details = media?.media_details || {};
+
+  let url = fallback;
+  let width = 1200;
+  let height = 675;
+  let alt = media?.alt_text || '';
+  let focalPoint = null;
+
+  if (wpPost.jetpack_featured_media_url) {
+    url = wpPost.jetpack_featured_media_url;
+  } else if (media?.source_url) {
+    url = media.source_url;
+  } else if (wpPost.content?.rendered) {
+    const imgMatch = wpPost.content.rendered.match(/<img[^>]+src="([^"]+)"/);
+    if (imgMatch) {
+      url = imgMatch[1];
+    }
+  }
+
+  if (details.width && details.height) {
+    width = details.width;
+    height = details.height;
+  }
+
+  // Prefer a large derivative when Jetpack CDN URL is not already sized
+  if (!wpPost.jetpack_featured_media_url && details.sizes) {
+    const preferred =
+      details.sizes.large ||
+      details.sizes.medium_large ||
+      details.sizes.full;
+    if (preferred?.source_url) {
+      url = preferred.source_url;
+      if (preferred.width && preferred.height) {
+        width = preferred.width;
+        height = preferred.height;
+      }
+    }
+  }
+
+  // Focal point: support 0–1 or 0–100 plugin shapes when present
+  const rawFocal =
+    media?.meta?.focal_point ||
+    details.focal_point ||
+    wpPost.meta?.featured_media_focal_point;
+  if (
+    rawFocal &&
+    typeof rawFocal.x === 'number' &&
+    typeof rawFocal.y === 'number'
+  ) {
+    const x = rawFocal.x <= 1 ? rawFocal.x * 100 : rawFocal.x;
+    const y = rawFocal.y <= 1 ? rawFocal.y * 100 : rawFocal.y;
+    focalPoint = { x, y };
+  }
+
+  return { url, width, height, alt, focalPoint };
+}
+
+/**
+ * Dev-time validation for CMS image SEO fields before relying on published posts.
+ */
+export function validateBlogImageMeta(post) {
+  const issues = [];
+  if (!post?.image || post.image === WORDPRESS_CONFIG.DEFAULTS.FEATURED_IMAGE_FALLBACK) {
+    issues.push('missing featured image');
+  }
+  if (!post?.imageAlt || wordCount(post.imageAlt) < 6) {
+    issues.push('alt text should be 6–15 descriptive words (set in WP Media Library)');
+  }
+  if (!post?.imageWidth || !post?.imageHeight) {
+    issues.push('missing width/height');
+  }
+  return issues;
+}
+
+/**
  * Transform WordPress post data to match your app's format
  * @param {Object} wpPost - WordPress post object
  * @returns {Object} Transformed post object
  */
 export function transformPost(wpPost) {
-  // Extract featured image URL - handle WordPress.com format
-  let featuredImage = WORDPRESS_CONFIG.DEFAULTS.FEATURED_IMAGE_FALLBACK;
-  
-  // WordPress.com stores featured image URL in jetpack_featured_media_url
-  if (wpPost.jetpack_featured_media_url) {
-    featuredImage = wpPost.jetpack_featured_media_url;
-  }
-  // Fallback to embedded media (for self-hosted WordPress compatibility)
-  else if (wpPost._embedded?.['wp:featuredmedia']?.[0]?.source_url) {
-    featuredImage = wpPost._embedded['wp:featuredmedia'][0].source_url;
-  }
-  // Try to extract from content if no featured image
-  else if (wpPost.content?.rendered) {
-    const imgMatch = wpPost.content.rendered.match(/<img[^>]+src="([^"]+)"/);
-    if (imgMatch) {
-      featuredImage = imgMatch[1];
-    }
-  }
-  
-  // Extract excerpt (remove HTML tags)
-  const excerpt = wpPost.excerpt?.rendered 
-    ? wpPost.excerpt.rendered.replace(/<[^>]*>/g, '').trim()
+  const excerpt = wpPost.excerpt?.rendered
+    ? stripHtml(wpPost.excerpt.rendered)
     : wpPost.excerpt || 'No excerpt available';
-  
-  // Extract content (remove HTML tags for preview)
+
   const content = wpPost.content?.rendered || '';
-  
-  // Get categories - handle WordPress.com format
+
   let category = 'Uncategorized';
-  
-  // WordPress.com provides category info in _embedded.wp:term when using _embed
   if (wpPost._embedded?.['wp:term']?.[0]?.length > 0) {
-    // Find the first category (not tag)
-    const categories = wpPost._embedded['wp:term'][0].filter(term => term.taxonomy === 'category');
+    const categories = wpPost._embedded['wp:term'][0].filter(
+      (term) => term.taxonomy === 'category'
+    );
     if (categories.length > 0) {
       category = categories[0].name;
     }
-  } 
-  // Fallback if no embedded terms
-  else if (wpPost.categories && wpPost.categories.length > 0) {
-    category = 'Uncategorized';
   }
-  
+
+  const title = wpPost.title?.rendered || wpPost.title || 'Untitled';
+  const featured = extractFeaturedImage(wpPost);
+  const imageAlt = buildBlogImageAlt({
+    title,
+    category,
+    imageAlt: featured.alt,
+  });
+
   const transformedPost = {
     id: wpPost.id,
-    title: wpPost.title?.rendered || wpPost.title || 'Untitled',
-    excerpt: excerpt,
-    content: content,
+    title,
+    excerpt,
+    content,
     slug: wpPost.slug,
     date: new Date(wpPost.date).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
     }),
-    category: category,
-    image: featuredImage,
+    category,
+    image: featured.url,
+    imageAlt,
+    imageWidth: featured.width || 1200,
+    imageHeight: featured.height || 675,
+    imageFocalPoint: featured.focalPoint,
     author: wpPost._embedded?.author?.[0]?.name || 'Unknown Author',
     modified: wpPost.modified,
-    link: wpPost.link
+    link: wpPost.link,
   };
-  
+
+  if (process.env.NODE_ENV === 'development') {
+    const issues = validateBlogImageMeta(transformedPost);
+    if (issues.length && !featured.alt) {
+      console.warn(
+        `[blog image SEO] “${stripHtml(title)}”: ${issues.join('; ')}. ` +
+          `Set Media Library alt text and name files like <keyword>-nyc-<topic>.avif (1200×675).`
+      );
+    }
+  }
+
   return transformedPost;
 }

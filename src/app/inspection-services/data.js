@@ -115,7 +115,8 @@ export const inspectionServices = [
           "Hidden Risks: Like Detectives, We hunt cracks in Facades, Silent Gas Leaks, Crumbling Parapets & Elevator defects before they make headlines",
           "Disaster-proofing: Proactive inspections aren’t just checklists, they’re shields against lawsuits, injuries, and heartache. Sleep Soundly knowing your building is in good hands and your walls won’t weep or collapse",
         ],
-        img: "/pics/Inspection-service-3-1.avif"
+        img: "/images/inspections/overview/hidden-building-risks-inspection.avif",
+        imgAlt: "Inspector uncovering hidden facade and structural building risks",
       },
       {
         headline: "NYC’s Rulebook is thick, Your Headache doesn’t have to be",
@@ -124,7 +125,8 @@ export const inspectionServices = [
           "Zero-stress Submission: Imagine DOB/FDNY paperwork that files itself. We handle the nitty-gritty, you get a golden “Compliant” Stamp.",
         ],
         additionalText: "99% of clients avoid fines by partnering with PBS",
-        img: "/pics/Inspection-service-3-2.avif"
+        img: "/images/inspections/overview/nyc-code-compliance-simplified.avif",
+        imgAlt: "NYC building code compliance paperwork simplified for property owners",
       },
       {
         headline: "We Lose Sleep so you don’t have to",
@@ -132,7 +134,8 @@ export const inspectionServices = [
           "Decades in your Corner: Our Licensed Pros have seen it all. 25 years of NYC grit means “We Spot risks others Miss”",
         ],
         additionalText: "PBS ensures clients comply with local and state construction regulations, including managing paperwork, permits and adherence to zoning codes.",
-        img: "/pics/Inspection-service-3-3.avif"
+        img: "/images/inspections/overview/licensed-nyc-building-inspectors.avif",
+        imgAlt: "Licensed NYC building inspectors delivering compliance inspections",
       },
     ],
     cta: {
@@ -157,7 +160,8 @@ export const inspectionServices = [
           text: "The Building we inspect avoid violations with proactive fixes",
           href: "/law/local-law", // Dummy href, change as needed
         },
-        bg: "/pics/Inspection-service-2-1.png"
+        img: "/images/inspections/overview/nyc-local-law-11-facade-inspection-card.avif",
+        imgAlt: "QEWI facade inspection for NYC Local Law 11 FISP compliance",
       },
       {
         id: 2,
@@ -173,7 +177,8 @@ export const inspectionServices = [
           text: "Parking Garages require regular checks to ensure safety and avoid violations",
           href: "/law/local-law-parking", // Dummy href, change as needed
         },
-        bg: "/pics/Inspection-service-2-2.png"
+        img: "/images/inspections/overview/nyc-parking-garage-inspection-card.avif",
+        imgAlt: "Structural parking garage inspection under NYC Local Law 126",
       },
       {
         id: 3,
@@ -189,7 +194,8 @@ export const inspectionServices = [
           text: "Parapet inspections are not Seasonal",
           href: "/law/local-law-parapet", // Dummy href, change as needed
         },
-        bg: "/pics/Inspection-service-2-3.png"
+        img: "/images/inspections/overview/nyc-parapet-inspection-card.avif",
+        imgAlt: "Rooftop parapet inspection for NYC Local Law 126 safety",
       },
       {
         id: 4,
@@ -204,7 +210,8 @@ export const inspectionServices = [
           text: "Meet NYC’s 5-year cycle deadlines",
           href: "/law/local-law-152", // Dummy href, change as needed
         },
-        bg: "/pics/Inspection-service-2-4.png"
+        img: "/images/inspections/overview/nyc-gas-piping-inspection-card.avif",
+        imgAlt: "Licensed master plumber gas piping inspection for Local Law 152",
       },
       {
         id: 5,
@@ -219,7 +226,8 @@ export const inspectionServices = [
           text: "Get your sprinkler compliant with NFPA Standard",
           href: "/inspection-services/sh-inspection", // Dummy href, change as needed
         },
-        bg: "/pics/Inspection-service-2-5.png"
+        img: "/images/inspections/overview/nyc-sprinkler-hydrostatic-test-card.avif",
+        imgAlt: "FDNY fire sprinkler hydrostatic test and FDC inspection",
       },
       {
         id: 6,
@@ -235,7 +243,8 @@ export const inspectionServices = [
           text: "Inspection to comply ASME/ADA Standards",
           href: "/inspection-services/elevator-inspection", // Dummy href, change as needed
         },
-        bg: "/pics/Inspection-service-2-6.png"
+        img: "/images/inspections/overview/nyc-elevator-inspection-card.avif",
+        imgAlt: "Elevator safety inspection for ASME and ADA compliance in NYC",
       },
       {
         id: 7,
@@ -251,7 +260,8 @@ export const inspectionServices = [
           text: "Stay Compliant, Avoid Shutdowns, Protect Lives",
           href: "/inspection-services/boiler-inspection", // Dummy href, change as needed
         },
-        bg: "/pics/Inspection-service-2-6.png"
+        img: "/images/inspections/overview/nyc-boiler-inspection-card.avif",
+        imgAlt: "Commercial boiler inspection and NYC DOB compliance testing",
       },
     ],
     additionalText: "PBS simplifies the regulatory process, helping clients avoid fines, delays and project interruptions through expert compliance management and guidance. With PBS, you’re not just complying with regulations; you’re investing in peace of mind for your family, tenants, stakeholders and community.",

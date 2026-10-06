@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import CustomImage from "@/app/CustomImage";
+import BlogThumbnail from "@/app/blog/BlogThumbnail";
 import { ArrowLeft, Bookmark } from "lucide-react";
 import Link from "next/link";
 import ContentWrapper from "./ContentWrapper";
@@ -123,13 +123,7 @@ export default function BlogContent({ post }) {
         ref={featuredImageRef}
         className="mb-12 rounded-xl overflow-hidden"
       >
-        <CustomImage
-          src={post.image}
-          width={100}
-          height={100}
-          alt={post.title || 'Blog post image'}
-          className="w-full h-96 object-fill"
-        />
+        <BlogThumbnail post={post} priority variant="featured" />
       </div>
 
       {/* Main Content */}

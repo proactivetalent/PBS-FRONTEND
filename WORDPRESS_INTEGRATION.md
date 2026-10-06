@@ -76,11 +76,26 @@ WordPress posts are transformed to match your app's format:
   date: string (formatted),
   category: string,
   image: string (URL),
+  imageAlt: string,          // CMS Media Library alt, or generated 6–15 word fallback
+  imageWidth: number,        // default 1200
+  imageHeight: number,       // default 675 (16:9)
+  imageFocalPoint: {x,y}|null,
   author: string,
   modified: string,
   link: string
 }
 ```
+
+### Featured image SEO (required before publishing)
+
+In WordPress Media Library / post editor, set for every featured image:
+
+1. **File name**: `<post-primary-keyword>-nyc-<topic>.avif` (or `.jpg`/`.png` uploaded, ideally exported as AVIF 1200×675)
+2. **Alt text**: 6–15 words describing the specific article visual and topic (not just the post title)
+3. **Dimensions**: 1200×675 (16:9) master
+4. **Focal point** (optional): set if your WP plugin exposes focal point meta — the frontend maps it to `object-position`
+
+The blog index is server-prefetched so post cards and thumbnails appear in the initial HTML for crawlers.
 
 ### 6. Testing
 

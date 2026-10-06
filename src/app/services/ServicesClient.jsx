@@ -100,15 +100,15 @@ const Page = () => {
                 >
                   <div className="relative">
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-36 md:h-40 bg-gradient-to-t from-black/90 via-black/60 to-transparent z-10" />
-                    <div className="h-[210px] sm:h-[230px] md:h-[250px] lg:h-[280px] overflow-hidden">
+                    <div className="relative aspect-[3/2] overflow-hidden">
                       <Image
                         src={service.icon}
-                        alt={service.title}
-                        width={600}
-                        height={500}
-                        priority
-                        quality={100}
-                        className="w-full h-full object-cover mix-blend-luminosity grayscale"
+                        alt={service.iconAlt || service.title}
+                        fill
+                        sizes="(max-width:768px) 100vw, 25vw"
+                        quality={80}
+                        loading="lazy"
+                        className="object-cover mix-blend-luminosity grayscale"
                       />
                     </div>
                     <div className="absolute left-3 sm:left-4 right-3 sm:right-4 bottom-3 z-20 flex items-end justify-between gap-2 sm:gap-3">
@@ -211,13 +211,15 @@ const Page = () => {
 
               <div className="w-full rounded-[16px] bg-[#1E2322]">
                 <div className="grid grid-cols-1 md:grid-cols-[300px_minmax(0,1fr)] gap-4 sm:gap-6 h-full">
-                  <div className="w-full h-[240px] sm:h-[280px] md:h-full overflow-hidden rounded-lg">
+                  <div className="relative w-full h-[240px] sm:h-[280px] md:h-full min-h-[240px] overflow-hidden rounded-lg aspect-[4/3] md:aspect-auto">
                     <Image
                       src={activeSection.image}
-                      alt={activeSection.title}
-                      width={700}
-                      height={900}
-                      className="w-full h-full object-cover mix-blend-luminosity rounded-l-[16px]"
+                      alt={activeSection.imageAlt || activeSection.title}
+                      fill
+                      sizes="(max-width:768px) 100vw, 60vw"
+                      quality={80}
+                      loading="lazy"
+                      className="object-cover mix-blend-luminosity rounded-l-[16px]"
                     />
                   </div>
 
@@ -264,12 +266,14 @@ const Page = () => {
           {/* Why PBS image block */}
           <div className="w-full lg:w-[45%] 2xl:w-[40%] 3xl:w-[30%] flex items-end justify-center relative mt-1 sm:-mt-6 lg:-mt-32 z-10">
             <Image
-              src="/pics/service-building.avif"
-              alt="building"
-              width={600}
-              height={800}
-              priority
-              className="w-[92%] sm:w-[86%] mx-auto lg:w-[130%] h-full object-cover object-top grayscale mix-blend-luminosity"
+              src="/PBS%20Assets/services/nyc-building-compliance-consultation.avif"
+              alt="New York City commercial building supported by PBS compliance services"
+              width={668}
+              height={575}
+              sizes="(max-width:1024px) 92vw, 40vw"
+              quality={80}
+              loading="lazy"
+              className="w-[92%] sm:w-[86%] mx-auto lg:w-[130%] h-auto aspect-[668/575] object-cover object-top grayscale mix-blend-luminosity"
             />
           </div>
 

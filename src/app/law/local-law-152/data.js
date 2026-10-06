@@ -148,7 +148,8 @@ export const section01 = {
   ]
 
   export const whyPBS = {
-    img: "/pics/local-law-152-pic4.avif",
+    img: "/PBS%20Assets/inspections/licensed-master-plumber-gas-inspection.avif",
+    imgAlt: "Licensed master plumber performing an NYC gas piping inspection",
     title: "Why Choose PBS",
     text1:
       "At PBS, we believe in safety, integrity, and excellence, values that drive every service we provide. With over 30+ years of experience in NYC building compliance, we combine technical mastery with a client-first approach to ensure your property meets Local Law 152 requirements seamlessly.",

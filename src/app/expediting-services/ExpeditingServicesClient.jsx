@@ -44,11 +44,14 @@ const Page = () => {
       <section className="px-4 sm:px-0 pt-8 sm:pt-10 md:pt-16 lg:pt-20 flex flex-col gap-5 sm:gap-6 text-[#DCE2E2] lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto py-8 sm:py-10">
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between 2xl:justify-center 2xl:gap-16 w-full gap-4 sm:gap-6">
           <Image
-            src="/pics/e-services-pic1.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-[88%] sm:w-[80%] lg:w-[45%] h-auto object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+            src="/PBS%20Assets/services/nyc-permit-expediting-services.avif"
+            alt="NYC permit expeditor reviewing construction filing documents"
+            width={644}
+            height={382}
+            sizes="(max-width:768px) 100vw, 50vw"
+            quality={80}
+            priority
+            className="w-[88%] sm:w-[80%] lg:w-[45%] h-auto aspect-[644/382] object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[55%] flex flex-col items-center lg:items-start justify-start gap-3 sm:gap-4 xl:gap-6 p-4 sm:p-6 lg:p-10 rounded-2xl bg-[#1E2322]">
             <h2 className="text-xl sm:text-2xl lg:text-4xl text-center lg:text-left font-semibold text-[#E4E4E4] font-conthrax uppercase leading-tight">

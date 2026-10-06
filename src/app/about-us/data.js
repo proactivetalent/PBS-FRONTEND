@@ -38,19 +38,19 @@ export const aboutContent = [
         locations: [
             {
                 cityName: "Manhattan",
-                cityImage: "/pics/Manhattan.png"
+                cityImage: "/PBS%20Assets/about/manhattan-property-compliance.avif"
             },
             {
                 cityName: "Brooklyn",
-                cityImage: "/pics/Brooklyn.png"
+                cityImage: "/PBS%20Assets/about/brooklyn-property-compliance.avif"
             },
             {
                 cityName: "Queens",
-                cityImage: "/pics/Queens.png"
+                cityImage: "/PBS%20Assets/about/queens-property-compliance.avif"
             },
             {
                 cityName: "Bronx",
-                cityImage: "/pics/Bronx.png"
+                cityImage: "/PBS%20Assets/about/bronx-property-compliance.avif"
             },
         ]
         ,

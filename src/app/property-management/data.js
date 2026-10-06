@@ -9,7 +9,9 @@ export const section01 = {
     left: "New York City property ownership demands more than just management, it requires a strategic partner who anticipates problems, navigates complexities, and delivers unwavering reliability. At PBS, we go beyond the basics, diving deep into the nuances of NYC’s real estate ecosystem to protect your investment and amplify your returns. PBS as an all in one place stop covers everything about your property through its proactive approach in property management, your compliance guard and violations control.",
     right:
       "At PBS, we don’t just manage properties - we build lasting partnerships. Our mission is to protect your investment, enhance tenant satisfaction, and navigate NYC’s complex regulatory landscape so you don’t have to",
-    img: "/pics/p-management-pic1.avif",
+    img: "/PBS%20Assets/services/property-management-services-nyc.avif",
+    imgAlt:
+      "PBS property management services for a New York City building",
   };
 
   export const section2 = {
@@ -29,19 +31,19 @@ export const section01 = {
     locations: [
       {
         cityName: "Manhattan",
-        cityImage: "/pics/Manhattan.avif",
+        cityImage: "/PBS%20Assets/services/manhattan-property-compliance.avif",
       },
       {
         cityName: "Brooklyn",
-        cityImage: "/pics/Brooklyn.avif",
+        cityImage: "/PBS%20Assets/services/brooklyn-property-compliance.avif",
       },
       {
         cityName: "Queens",
-        cityImage: "/pics/Queens.avif",
+        cityImage: "/PBS%20Assets/services/queens-property-compliance.avif",
       },
       {
         cityName: "Bronx",
-        cityImage: "/pics/Bronx.avif",
+        cityImage: "/PBS%20Assets/services/bronx-property-compliance.avif",
       },
       // {
       //   cityName: "Staten Island",

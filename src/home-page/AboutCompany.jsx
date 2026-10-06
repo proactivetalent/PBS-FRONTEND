@@ -9,6 +9,80 @@ import WhyNycTrustsBento from "./WhyNycTrustsBento";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const iconClassName =
+  "mx-auto mb-2 sm:mb-4 w-10 h-8 sm:w-12 sm:h-10 md:w-[55px] md:h-[40px] text-[#8AD5B7]";
+
+/** Decorative metric icons — aria-hidden; labels sit in adjacent text. */
+const PropertiesIcon = () => (
+  <svg
+    viewBox="0 0 70 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={iconClassName}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M8 44V12h22v32M30 20h28v24H30M14 44V36h10v8M16 28h3M23 28h3M16 20h3M23 20h3"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M44 20l14 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+const ViolationsIcon = () => (
+  <svg
+    viewBox="0 0 56 49"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={iconClassName}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M6 45V8h12v37M38 45V8h12v37M18 28h20v17H18M22 45V38h4v7M30 45V38h4v7"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M10 14h4M10 20h4M10 26h4M10 32h4M42 14h4M42 20h4M42 26h4M42 32h4"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const DevelopedIcon = () => (
+  <svg
+    viewBox="0 0 68 50"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={iconClassName}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M4 46V22h16v24M24 46V14h16v32M44 46V6h16v40"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M8 28h8M8 34h8M8 40h8M28 20h8M28 26h8M28 32h8M28 38h8M48 12h8M48 18h8M48 24h8M48 30h8M48 36h8"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 const AboutCompany = () => {
   const containerRef = useRef(null);
 
@@ -103,7 +177,16 @@ const AboutCompany = () => {
               <img src="/PBS Assets/homepage/numbers/bg-pattern.png" alt="background pattern" className="w-full h-full object-cover object-center" />
             </div>
             <div className="relative z-10">
-              <img src="/pics/Asset61.png" alt="green man" width={100} className="object-contain h-12 sm:h-16 md:h-20 lg:h-[80px] mb-2 sm:mb-3" />
+              <Image
+                src="/PBS%20Assets/homepage/pbs-construction-compliance-specialists.avif"
+                alt=""
+                width={96}
+                height={118}
+                sizes="(max-width:768px) 100vw, 50vw"
+                quality={80}
+                loading="lazy"
+                className="object-contain h-12 sm:h-16 md:h-20 lg:h-[80px] w-auto mb-2 sm:mb-3"
+              />
 
               <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl uppercase font-conthrax font-semibold text-[#DCE2E2] mb-2 sm:mb-3">
                 What we Specialize in
@@ -137,56 +220,29 @@ const AboutCompany = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-4 md:gap-8 lg:gap-12 text-white mx-0 sm:mx-4 lg:mx-20">
               <div className="flex flex-col items-center min-h-[140px] sm:h-[180px] justify-between w-full sm:w-auto">
                 <div>
-                  <Image
-                    src="/PBS Assets/homepage/numbers/properties.png"
-                    alt="Underline"
-                    width={618}
-                    height={191}
-                    className="mx-auto mb-2 sm:mb-4 w-10 h-8 sm:w-12 sm:h-10 md:w-[55px] md:h-[40px]"
-                    loading="lazy"
-                    unoptimized={true}
-                  />
+                  <PropertiesIcon />
                   <p className="text-center font-poppins text-xs sm:text-sm md:text-base font-bold">Properties Monitored</p>
                 </div>
-                <div className="w-24 sm:w-32 md:w-[140px] bg-[#8AD5B7] h-1 rounded-xl my-2 sm:my-0"></div>
-                {/* animated number */}
-                <div className="font-bold font-poppins text-lg sm:text-xl md:text-2xl lg:text-[24px] xl:text-[28px] 2xl:text-[32px] 3xl:text-[32px] count-up" data-target="1400" data-suffix="+" data-duration="3">0</div>
+                <div className="w-24 sm:w-32 md:w-[140px] bg-[#8AD5B7] h-1 rounded-xl my-2 sm:my-0" aria-hidden="true" />
+                <div className="font-bold font-poppins text-lg sm:text-xl md:text-2xl lg:text-[24px] xl:text-[28px] 2xl:text-[32px] 3xl:text-[32px] count-up" data-target="1453" data-suffix="+" data-duration="3">0</div>
               </div>
 
               <div className="flex flex-col items-center min-h-[140px] sm:h-[180px] justify-between w-full sm:w-auto">
                 <div>
-                  <Image
-                    src="/PBS Assets/homepage/numbers/violations.png"
-                    alt="Underline"
-                    width={618}
-                    height={191}
-                    className="mx-auto mb-2 sm:mb-4 w-10 h-8 sm:w-12 sm:h-10 md:w-[55px] md:h-[40px]"
-                    loading="lazy"
-                    unoptimized={true}
-                  />
+                  <ViolationsIcon />
                   <p className="text-center font-poppins text-xs sm:text-sm md:text-base font-bold">Corrected Violations</p>
                 </div>
-                <div className="w-24 sm:w-32 md:w-[140px] bg-[#8AD5B7] h-1 rounded-xl my-2 sm:my-0"></div>
-                {/* animated number */}
-                <div className="font-bold font-poppins text-lg sm:text-xl md:text-2xl lg:text-[24px] xl:text-[28px] 2xl:text-[32px] 3xl:text-[32px] count-up" data-target="9500" data-suffix="+" data-duration="4.5">0</div>
+                <div className="w-24 sm:w-32 md:w-[140px] bg-[#8AD5B7] h-1 rounded-xl my-2 sm:my-0" aria-hidden="true" />
+                <div className="font-bold font-poppins text-lg sm:text-xl md:text-2xl lg:text-[24px] xl:text-[28px] 2xl:text-[32px] 3xl:text-[32px] count-up" data-target="9852" data-suffix="+" data-duration="4.5">0</div>
               </div>
 
               <div className="flex flex-col items-center min-h-[140px] sm:h-[180px] justify-between w-full sm:w-auto">
                 <div>
-                  <Image
-                    src="/PBS Assets/homepage/numbers/developed.png"
-                    alt="Underline"
-                    width={618}
-                    height={191}
-                    className="mx-auto mb-2 sm:mb-4 w-10 h-8 sm:w-12 sm:h-10 md:w-[55px] md:h-[40px]"
-                    loading="lazy"
-                    unoptimized={true}
-                  />
+                  <DevelopedIcon />
                   <p className="text-center font-poppins text-xs sm:text-sm md:text-base font-bold">Square Foot Developed</p>
                 </div>
-                <div className="w-24 sm:w-32 md:w-[140px] bg-[#8AD5B7] h-1 rounded-xl my-2 sm:my-0"></div>
-                {/* animated number */}
-                <div className="font-bold font-poppins text-lg sm:text-xl md:text-2xl lg:text-[24px] xl:text-[28px] 2xl:text-[32px] 3xl:text-[32px] count-up" data-target="5" data-suffix=" Million" data-duration="6">0</div>
+                <div className="w-24 sm:w-32 md:w-[140px] bg-[#8AD5B7] h-1 rounded-xl my-2 sm:my-0" aria-hidden="true" />
+                <div className="font-bold font-poppins text-lg sm:text-xl md:text-2xl lg:text-[24px] xl:text-[28px] 2xl:text-[32px] 3xl:text-[32px] count-up" data-target="4.8" data-suffix=" Million" data-duration="6">0</div>
               </div>
             </div>
 

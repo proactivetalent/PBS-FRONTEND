@@ -1,4 +1,4 @@
-import CustomImage from "@/app/CustomImage";
+import BlogThumbnail from "@/app/blog/BlogThumbnail";
 import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 import Link from "next/link";
 
@@ -33,13 +33,7 @@ export default function RelatedPosts({ relatedPosts, relatedLoading }) {
                 >
                   {/* Image Container with Overlay */}
                   <div className="relative overflow-hidden">
-                    <CustomImage
-                      src={relatedPost.image}
-                      alt={relatedPost.title}
-                      width={100}
-                      height={100}
-                      className="w-full h-48 md:h-56 object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
+                    <BlogThumbnail post={relatedPost} />
                     {/* Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#2E3734]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 

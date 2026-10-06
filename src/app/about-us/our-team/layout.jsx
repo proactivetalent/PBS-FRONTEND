@@ -39,7 +39,7 @@ const teamPageSchema = {
       name: "Proactive Building Solutions",
       alternateName: "PBS NYC",
       url: "https://pbs.nyc",
-      logo: "https://pbs.nyc/pics/LOGO.png",
+      logo: "https://pbs.nyc/PBS%20Assets/shared/pbs-nyc-logo.svg",
       email: "info@pbs.nyc",
       telephone: "+1-212-271-6837",
       address: {

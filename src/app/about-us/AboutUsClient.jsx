@@ -83,11 +83,14 @@ const AboutPage = () => {
           {/* Story image in a circular background */}
           <div className="glass-morphism-glow relative w-full sm:w-[90%] lg:w-[50%] flex justify-center items-center rounded-2xl p-3 sm:p-4 lg:p-0">
             <Image
-              src="/pics/Building.png"
-              alt="PBS"
-              width={500}
-              height={600}
-              className="w-[82%] sm:w-[72%] md:w-[62%] lg:w-[50%] max-w-[360px] sm:max-w-[420px] md:max-w-[500px] lg:max-w-none h-auto object-cover rounded-[16px] mb-0 mx-auto mix-blend-luminosity"
+              src="/PBS%20Assets/about/pbs-nyc-company-story.avif"
+              alt="New York City building representing the PBS company story"
+              width={397}
+              height={536}
+              sizes="(max-width:768px) 82vw, 50vw"
+              quality={80}
+              loading="lazy"
+              className="w-[82%] sm:w-[72%] md:w-[62%] lg:w-[50%] max-w-[360px] sm:max-w-[420px] md:max-w-[500px] lg:max-w-none h-auto aspect-[397/536] object-cover rounded-[16px] mb-0 mx-auto mix-blend-luminosity"
             />
           </div>
 
@@ -212,11 +215,14 @@ const AboutPage = () => {
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch xl:items-center justify-center gap-8 sm:gap-10 lg:gap-16">
           {/* Mission image */}
           <Image
-            src="/pics/Asset 2 2.png"
-            alt="PBS"
-            width={450}
-            height={300}
-            className="w-[88%] sm:w-[75%] md:w-[60%] lg:w-auto h-auto object-contain mx-auto"
+            src="/PBS%20Assets/about/pbs-mission-building-certainty.avif"
+            alt="Stylized architectural illustration representing PBS construction mission"
+            width={409}
+            height={542}
+            sizes="(max-width:768px) 88vw, 40vw"
+            quality={80}
+            loading="lazy"
+            className="w-[88%] sm:w-[75%] md:w-[60%] lg:w-auto h-auto aspect-[409/542] object-contain mx-auto"
           />
 
           {/* Mission content with vertical accent line */}
@@ -269,15 +275,24 @@ const AboutPage = () => {
         <div className="w-full flex flex-col lg:flex-row justify-between items-start lg:items-stretch gap-6 sm:gap-8 mb-10 sm:mb-12">
           {/* Left Content */}
           <div className="glass-morphism-glow rounded-2xl lg:rounded-[16px] flex flex-col lg:flex-row items-stretch justify-around gap-6 w-full sm:w-[92%] md:w-[80%] mx-auto lg:w-[50%] py-6 sm:py-8 lg:py-10 px-4 sm:px-6">
-            <div className="w-full lg:w-[50%] flex flex-col items-center lg:items-center justify-between xl:justify-center gap-6 xl:gap-32">
+            <div className="w-full lg:w-[50%] flex flex-col items-center lg:items-center justify-between xl:justify-center gap-6">
               <h2 className="text-[#8AD5B7] font-bold uppercase font-conthrax text-2xl sm:text-3xl lg:text-4xl flex flex-wrap flex-row lg:flex-col 3xl:flex-row mb-2 sm:mb-4 lg:mb-0 gap-2 sm:gap-3">
                 <span className="text-center w-full">Buildings</span> <span className="text-center w-full">We deal in</span>
               </h2>
               <img
-                src="pics/world-map.png"
-                alt="map" 
-                className="w-full max-w-[320px] sm:max-w-none h-auto"
+                src="/PBS%20Assets/about/new-york-city-service-area-map.svg"
+                alt="Map showing PBS service coverage across New York City"
+                width={1000}
+                height={700}
+                loading="lazy"
+                className="w-full max-w-[320px] sm:max-w-[380px] h-auto"
               />
+              <ul className="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[#DCE2E2] text-sm sm:text-base font-semibold">
+                {(service?.locations || []).map((location) => (
+                  <li key={location.cityName}>{location.cityName}</li>
+                ))}
+                <li>Staten Island</li>
+              </ul>
             </div>
             <div className="w-full lg:w-[40%] flex flex-col items-start justify-center lg:justify-end xl:justify-center gap-2">
               {service?.buildingTypes.map((location, index) => (
@@ -289,11 +304,14 @@ const AboutPage = () => {
           </div>
           <div className="w-full sm:w-[92%] md:w-[80%] mx-auto lg:w-[40%]">
             <Image
-              src="/pics/Rectangle 52.png"
-              alt=""
-              className="w-full h-auto lg:h-full object-cover mix-blend-luminosity rounded-[16px] shadow-[3px_5px_35px_rgba(0,0,0,0.25)]"
-              width={300}
-              height={300}
+              src="/PBS%20Assets/about/nyc-property-types-served-by-pbs.avif"
+              alt="Statue of Liberty and Lower Manhattan skyline representing New York City properties served by PBS"
+              className="w-full h-auto lg:h-full aspect-[477/497] object-cover mix-blend-luminosity rounded-[16px] shadow-[3px_5px_35px_rgba(0,0,0,0.25)]"
+              width={477}
+              height={497}
+              sizes="(max-width:1024px) 92vw, 40vw"
+              quality={80}
+              loading="lazy"
             />
           </div>
         </div>
@@ -314,15 +332,19 @@ const AboutPage = () => {
                   className="w-full"
                 >
                   <div className="w-full max-w-[210px] sm:max-w-[250px] mx-auto rounded-2xl p-3 glass-morphism-glow">
-                    <div className="relative overflow-hidden rounded-xl">
+                    <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
                       <div className="absolute inset-0 z-10" />
-                    <Image
-                      src={location.cityImage}
-                      alt={location.cityName}
-                      width={320}
-                      height={240}
-                      className="w-full h-[200px] sm:h-[200px] object-cover grayscale"
-                    />
+                      <Image
+                        src={location.cityImage}
+                        alt=""
+                        width={640}
+                        height={480}
+                        sizes="(max-width:640px) 210px, 250px"
+                        quality={80}
+                        loading="lazy"
+                        className="w-full h-full object-cover grayscale"
+                        aria-hidden="true"
+                      />
                       <p className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 text-[#DCE2E2] text-lg sm:text-xl font-semibold font-conthrax uppercase tracking-wide whitespace-nowrap">
                         {location.cityName}
                       </p>

@@ -39,11 +39,14 @@ export default function OwnerRepresentativeClient() {
               className="glass-morphism-glow"
             >
               <Image
-                src="/pics/owner-repre-1.avif"
-                alt="owner representative"
-                width={500}
-                height={500}
-                className="w-full h-auto object-cover object-center rounded-lg mx-auto"
+                src="/PBS%20Assets/services/nyc-owner-representative-project-oversight.avif"
+                alt="Residential and commercial New York City properties under owner representative oversight"
+                width={565}
+                height={406}
+                sizes="(max-width:768px) 100vw, 50vw"
+                quality={80}
+                priority
+                className="w-full h-auto aspect-[565/406] object-cover object-center rounded-lg mx-auto"
               />
             </div>
           </div>
@@ -266,11 +269,15 @@ export default function OwnerRepresentativeClient() {
           <div className="relative z-0 mt-4 lg:-my-[70px] py-6 sm:py-8 w-full mx-auto rounded-2xl bg-[#1E2322] px-4 sm:px-8">
             <div className="h-auto lg:h-[220px] flex flex-col items-center gap-5 sm:gap-6 lg:flex-row lg:items-end lg:gap-10">
               <Image
-                src="/pics/owner-repre-4.png"
-                alt="Our promise"
-                width={220}
-                height={160}
+                src="/PBS%20Assets/services/owner-representative-client-advocacy.avif"
+                alt=""
+                width={427}
+                height={195}
+                sizes="220px"
+                quality={80}
+                loading="lazy"
                 className="w-[120px] sm:w-[180px] lg:w-[220px] h-auto object-contain"
+                aria-hidden="true"
               />
               <div className="w-full text-center lg:text-left">
                 <h3 className="mb-2 sm:mb-3 text-2xl uppercase font-semibold text-[#8AD5B7] sm:text-4xl lg:text-5xl font-conthrax">

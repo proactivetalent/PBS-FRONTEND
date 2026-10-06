@@ -25,7 +25,8 @@ export const section01 = {
     title: "Why your building needs this test",
     description:
       "FDNY Code § 903.5 Compliance isn’t Optional, it's mandated by NYC regulations to ensure optimal functionality and safety. Moreover it helps you to avoid fines, Operational Freezes and to ensure FDC pipes hold pressure during fires. Above all it's mandatory for all NYC commercial/residential buildings to get this Test done after 5 years",
-    img: "/pics/sh-inspection-pic2.avif",
+    img: "/PBS%20Assets/inspections/fdny-hydrostatic-test-requirements.avif",
+    imgAlt: "Fire Department Connection prepared for a five-year hydrostatic test",
   };
 
   export const HydrostaticTesting = {
@@ -34,6 +35,8 @@ export const section01 = {
       "PBS Made FDNY Compliance easy in just 4 steps to Help our Clients understand NYC Complex rulebooks.",
     text2:
       "Once you receive a violation notice or deadline notice, no need to request a test date, our licensed master plumbers will request an FDNY appointment on your behalf, below is our complete process of inspection",
+    img: "/PBS%20Assets/inspections/sprinkler-inspection-process.avif",
+    imgAlt: "Fire sprinkler inspection and hydrostatic testing process",
   
     items: [
       {
@@ -103,11 +106,13 @@ export const section01 = {
         },
       ],
     },
-    img: "/pics/sh-inspection-pic3.avif",
+    img: "/PBS%20Assets/inspections/fdny-fdc-color-codes.avif",
+    imgAlt: "FDNY fire department connection color codes for sprinkler and standpipe systems",
   };
 
   export const whyPBS = {
-    img: "/pics/sh-inspection-pic5.avif",
+    img: "/PBS%20Assets/inspections/fdny-certified-sprinkler-inspector.avif",
+    imgAlt: "FDNY-certified sprinkler inspector testing a building fire protection system",
     title: "Why Choose PBS",
     text1:
       "Finding FDNY Certified Professionals is a task for New Yorkers. PBS has all with NYC Department’s certified inspectors Serving in your neighbourhood for 30+ years with fast-pace permitting and success ratio.",

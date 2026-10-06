@@ -57,14 +57,20 @@
     text: "Proactive Building Solutions aren’t just about compliance, they’re about preventing disasters before they happen. A small investment today avoids catastrophic costs tomorrow",
     items: [
       {
-        img: "/pics/local-law-parapet-pic3.avif",
+        img: "/PBS%20Assets/inspections/licensed-parapet-inspectors.avif",
+        imgAlt: "Licensed inspectors evaluating an NYC parapet",
+        width: 1324,
+        height: 652,
         data: {
           title: "NYC-compliant inspections by licensed Experts",
           text: "Our team includes licensed engineers, architects, masons, and DOB-approved inspectors with deep expertise in parapet safety, we identify risks and deliver actionable solutions.",
         },
       },
       {
-        img: "/pics/local-law-parapet-pic4.avif",
+        img: "/PBS%20Assets/inspections/parapet-inspection-process.avif",
+        imgAlt: "Detailed parapet inspection process on a New York City building",
+        width: 370,
+        height: 209,
         data: {
           title: "Comprehensive Inspection Process",
           text: "We follow NYC’s strict criteria to assess:",
@@ -76,7 +82,10 @@
         },
       },
       {
-        img: "/pics/local-law-parapet-pic5.avif",
+        img: "/PBS%20Assets/inspections/parapet-compliance-report.avif",
+        imgAlt: "Parapet inspection report with photographic findings",
+        width: 189,
+        height: 229,
         data: {
           title: "Hassle-Free Reporting & Compliance",
           text: "We are detailed NYC-ready reports that include:",
@@ -89,7 +98,10 @@
         },
       },
       {
-        img: "/pics/local-law-parapet-pic6.avif",
+        img: "/PBS%20Assets/inspections/emergency-parapet-hazard-mitigation.avif",
+        imgAlt: "Emergency protection installed for an unsafe parapet",
+        width: 250,
+        height: 250,
         data: {
           title: "Emergency Hazard Mitigation",
           text: "If hazards are found, we:",

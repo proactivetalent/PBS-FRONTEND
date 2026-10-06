@@ -97,7 +97,7 @@ export default function Page() {
       {/* Logo and Title */}
       <div className="flex flex-col items-center justify-center gap-6">
         <img
-          src="/pics/LOGO.png" // Replace with actual PBS logo URL
+          src="/PBS%20Assets/shared/pbs-nyc-logo.svg" // Replace with actual PBS logo URL
           alt="PBS Logo"
           className="mr-2 w-[50px] h-[50px]"
         />

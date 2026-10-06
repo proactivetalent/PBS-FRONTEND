@@ -1,12 +1,29 @@
 import Image from "next/image";
 
-const CustomImage = ({ src, width, height, ...props }) => {
+/**
+ * Thin wrapper around next/image.
+ * When `fill` is used, width/height must not be passed (they conflict and can
+ * produce invalid crawl URLs like /fill:).
+ */
+const CustomImage = ({ src, width, height, fill, alt = "", ...props }) => {
+  if (fill) {
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        unoptimized
+        {...props}
+      />
+    );
+  }
+
   return (
     <Image
       src={src}
-      width={width} // Desired width
-      height={height} // Desired height
-      // quality={80}
+      alt={alt}
+      width={width}
+      height={height}
       unoptimized
       {...props}
     />

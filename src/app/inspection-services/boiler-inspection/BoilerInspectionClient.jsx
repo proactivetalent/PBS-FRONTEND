@@ -46,11 +46,14 @@ const Page = () => {
       <section className="px-4 sm:px-0 flex flex-col gap-5 sm:gap-6 text-[#DCE2E2] lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto pt-8 sm:pt-20 pb-4 sm:pb-8">
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between 2xl:justify-center 2xl:gap-16 w-full pb-5 sm:pb-6 lg:pb-10">
           <Image
-            src="/pics/boiler-inspection-pic1.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-[88%] sm:w-full max-w-[360px] sm:max-w-[500px] lg:max-w-none lg:w-[40%] h-auto object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+            src="/PBS%20Assets/inspections/nyc-boiler-inspection-services.avif"
+            alt="Technician inspecting a commercial boiler in New York City"
+            width={688}
+            height={375}
+            sizes="(max-width:768px) 100vw, 50vw"
+            quality={80}
+            priority
+            className="w-[88%] sm:w-full max-w-[360px] sm:max-w-[500px] lg:max-w-none lg:w-[40%] h-auto aspect-[688/375] object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[55%] bg-[#1E2322] flex flex-col gap-3 sm:gap-4 justify-between items-center lg:items-start 2xl:justify-center 2xl:gap-6 p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-[16px]">
             <span className="bg-[#8AD5B7] uppercase font-poppins w-fit max-w-full rounded-full py-1.5 px-4 sm:px-5 mx-auto -mt-7 sm:-mt-10 relative text-[11px] sm:text-sm md:text-base text-center font-semibold text-[#1E2322]">
@@ -334,11 +337,13 @@ const Page = () => {
           <div className="w-full lg:w-[45%] 2xl:w-[40%] 3xl:w-[30%] flex items-end justify-center relative z-10">
             <Image
               src={whyPBS.img}
-              alt="building"
-              width={600}
-              height={800}
-              priority
-              className="w-[88%] sm:w-[60%] mx-auto h-auto object-cover object-top grayscale mix-blend-luminosity"
+              alt={whyPBS.imgAlt || "NYC boiler compliance inspector checking safety equipment"}
+              width={395}
+              height={571}
+              sizes="(max-width:1024px) 88vw, 45vw"
+              quality={80}
+              loading="lazy"
+              className="w-[88%] sm:w-[60%] mx-auto h-auto aspect-[395/571] object-cover object-top grayscale mix-blend-luminosity"
             />
           </div>
 

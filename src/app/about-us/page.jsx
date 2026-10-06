@@ -40,7 +40,7 @@ const aboutUsSchema = {
       url: "https://pbs.nyc",
       logo: {
         "@type": "ImageObject",
-        url: "https://pbs.nyc/pics/LOGO.png",
+        url: "https://pbs.nyc/PBS%20Assets/shared/pbs-nyc-logo.svg",
       },
       email: "info@pbs.nyc",
       telephone: "+1-212-271-6837",

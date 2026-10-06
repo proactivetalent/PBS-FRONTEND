@@ -30,11 +30,14 @@ const Page = () => {
       <section className="px-4 sm:px-6 md:px-8 lg:px-0 flex flex-col gap-5 sm:gap-6 text-[#DCE2E2] lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto pt-8 sm:pt-10 md:pt-14 lg:pt-20 pb-4 sm:pb-8">
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-6 2xl:justify-center 2xl:gap-16 w-full pb-6 lg:pb-10">
           <Image
-            src="/pics/sh-inspection-pic1.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-[88%] sm:w-full max-w-[360px] sm:max-w-[500px] lg:max-w-none lg:w-[40%] h-auto object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+            src="/PBS%20Assets/inspections/nyc-sprinkler-hydrostatic-test.avif"
+            alt="FDNY hydrostatic test of a New York City fire sprinkler connection"
+            width={689}
+            height={371}
+            sizes="(max-width:768px) 100vw, 50vw"
+            quality={80}
+            priority
+            className="w-[88%] sm:w-full max-w-[360px] sm:max-w-[500px] lg:max-w-none lg:w-[40%] h-auto aspect-[689/371] object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[55%] bg-[#1E2322] flex flex-col gap-3 sm:gap-4 justify-between items-center lg:items-start 2xl:justify-center 2xl:gap-6 p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-[16px]">
             <span className="bg-[#8AD5B7] uppercase font-poppins w-fit max-w-full rounded-full py-1.5 px-4 sm:px-5 mx-auto -mt-7 sm:-mt-10 relative text-[11px] sm:text-sm md:text-base text-center font-semibold text-[#1E2322]">
@@ -103,10 +106,13 @@ const Page = () => {
         <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center w-full gap-6 sm:gap-8 lg:gap-10 mx-auto">
           <Image
             src={WhyNeedThisTest.img}
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-[88%] sm:w-[80%] lg:w-[50%] h-auto object-cover object-top rounded-[16px] mx-auto mix-blend-luminosity"
+            alt={WhyNeedThisTest.imgAlt || "Fire Department Connection prepared for a five-year hydrostatic test"}
+            width={682}
+            height={345}
+            sizes="(max-width:1024px) 88vw, 50vw"
+            quality={80}
+            loading="lazy"
+            className="w-[88%] sm:w-[80%] lg:w-[50%] h-auto aspect-[682/345] object-cover object-top rounded-[16px] mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[50%] flex flex-col gap-3 justify-start items-center lg:items-start 2xl:justify-center 2xl:gap-6">
             <h2 className="section-heading-pill">
@@ -139,6 +145,19 @@ const Page = () => {
             {HydrostaticTesting.text2}
           </p>
         </div>
+
+        {HydrostaticTesting.img && (
+          <Image
+            src={HydrostaticTesting.img}
+            alt={HydrostaticTesting.imgAlt || "Fire sprinkler inspection and hydrostatic testing process"}
+            width={1600}
+            height={382}
+            sizes="(max-width:768px) 100vw, 90vw"
+            quality={80}
+            loading="lazy"
+            className="w-full max-w-5xl h-auto object-contain mx-auto"
+          />
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-6 items-center lg:items-stretch w-full gap-4 sm:gap-6">
           {HydrostaticTesting.items.map((item, index) => (
@@ -240,10 +259,13 @@ const Page = () => {
           <div className="flex flex-row items-center xl:items-stretch justify-center lg:justify-between 2xl:justify-center gap-4 sm:gap-8 lg:gap-10 2xl:gap-12 w-full lg:w-[90%]">
             <Image
               src={FDNYColorCodes.img}
-              alt="Inspection Services"
-              width={500}
-              height={500}
-              className="hidden md:flex w-[20%] object-contain object-top rounded-[10%] mx-auto"
+              alt={FDNYColorCodes.imgAlt || "FDNY fire department connection color codes"}
+              width={214}
+              height={286}
+              sizes="20vw"
+              quality={80}
+              loading="lazy"
+              className="hidden md:flex w-[20%] h-auto aspect-[214/286] object-contain object-top rounded-[10%] mx-auto"
             />
 
             <div className="w-full">
@@ -333,11 +355,13 @@ const Page = () => {
           <div className="w-full lg:w-[45%] 2xl:w-[40%] 3xl:w-[30%] flex items-end justify-center relative mt-0 sm:-mt-10 lg:-mt-32 z-10">
             <Image
               src={whyPBS.img}
-              alt="building"
-              width={600}
-              height={800}
-              priority
-              className="w-[88%] sm:w-[80%] lg:w-[130%] mx-auto h-auto lg:h-full object-cover object-top grayscale mix-blend-luminosity"
+              alt={whyPBS.imgAlt || "FDNY-certified sprinkler inspector testing a building fire protection system"}
+              width={567}
+              height={494}
+              sizes="(max-width:1024px) 88vw, 45vw"
+              quality={80}
+              loading="lazy"
+              className="w-[88%] sm:w-[80%] lg:w-[130%] mx-auto h-auto lg:h-full aspect-[567/494] object-cover object-top grayscale mix-blend-luminosity"
             />
           </div>
 

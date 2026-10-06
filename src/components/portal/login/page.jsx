@@ -73,7 +73,7 @@ export default function Page() {
         <div className="flex flex-col lg:flex-row items-stretch justify-center">
           <div className="w-full lg:w-2/5 rounded-[30px] lg:translate-x-5 translate-x-0 bg-[url('/pics/login/login-main.png')] bg-cover bg-center flex flex-col justify-center gap-20 min-h-[40vh] lg:min-h-0">
 
-            <img src="/pics/LOGO.png"
+            <img src="/PBS%20Assets/shared/pbs-nyc-logo.svg"
               alt="logo"
               className="w-16 md:w-24 xl:w-36 h-16 md:h-24 xl:h-36 mx-auto" />
             <p className="font-conthrax text-5xl xl:text-6xl text-center font-semibold text-[#DCE2E2]">

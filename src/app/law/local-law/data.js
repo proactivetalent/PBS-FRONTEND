@@ -29,7 +29,8 @@ export const section01 = {
         "360° Assessment: We cover every single aspect of your building for facade Code compliance",
         "Visual & Physical Exams: We uncover cracks, spalling, and corrosion",
       ],
-      img: "/pics/local-law-11-pic5.avif", // Placeholder image name
+      img: "/PBS%20Assets/inspections/qewi-facade-inspection.avif",
+      imgAlt: "QEWI inspector examining a building facade",
     },
     {
       id: 2,
@@ -39,7 +40,8 @@ export const section01 = {
         "Tailored Strategies: where we prioritize repairs by urgency and budget",
         "Network of Vetted Trusted Contractors & Specialists: for Seamless Execution",
       ],
-      img: "/pics/local-law-11-pic3.avif", // Placeholder image name
+      img: "/PBS%20Assets/inspections/facade-repair-maintenance-planning.avif",
+      imgAlt: "Facade repair and maintenance planning for an NYC building",
     },
     {
       id: 3,
@@ -49,12 +51,14 @@ export const section01 = {
         "DOB-Ready Filings: We submit error-free reports electronically, no last minute scrambles",
         "Transparent Tracking: We Monitor your Compliance status in real-time via our Client Portal",
       ],
-      img: "/pics/local-law-11-pic4.avif", // Placeholder image name
+      img: "/PBS%20Assets/inspections/dob-facade-compliance-reporting.avif",
+      imgAlt: "DOB facade compliance report and inspection documentation",
     },
   ];
 
   export const whyPBS = {
-    img: "/pics/local-law-11-pic7.avif",
+    img: "/PBS%20Assets/inspections/pbs-facade-inspection-expertise.avif",
+    imgAlt: "PBS facade inspection team supporting Local Law 11 compliance",
     title: "Why Choose PBS",
     text: "PBS Handles your Challenges and fix them by taking your pain points on board",
     list1: [

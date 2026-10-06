@@ -83,7 +83,8 @@ export const section01 = {
   ];
 
   export const whyPBS = {
-    img: "/pics/local-law-parking-pic3.avif",
+    img: "/PBS%20Assets/inspections/parking-garage-compliance-experts.avif",
+    imgAlt: "PBS parking garage compliance inspection experts",
     title: "Why Choose PBS",
     text1:
       "Don't Risk Fines or Compromise Safety, Act Now to secure your property’s failure",

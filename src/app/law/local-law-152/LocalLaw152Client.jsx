@@ -48,11 +48,14 @@ const Page = () => {
       <section className="px-4 sm:px-6 md:px-0 pt-8 sm:pt-10 md:pt-16 lg:pt-20 flex flex-col gap-6 text-[#DCE2E2] lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto py-8 sm:py-10">
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-6 lg:gap-10 2xl:justify-center 2xl:gap-16 w-full pb-8 sm:pb-10">
           <Image
-            src="/pics/local-law-152-pic1.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-[88%] sm:w-full max-w-[360px] sm:max-w-[500px] lg:max-w-none lg:w-[45%] h-auto object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+            src="/PBS%20Assets/inspections/nyc-local-law-152-gas-piping-inspection.avif"
+            alt="Licensed master plumber inspecting gas piping in an NYC building"
+            width={689}
+            height={380}
+            sizes="(max-width:768px) 100vw, 50vw"
+            quality={80}
+            priority
+            className="w-[88%] sm:w-full max-w-[360px] sm:max-w-[500px] lg:max-w-none lg:w-[45%] h-auto aspect-[689/380] object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[55%] relative flex flex-col gap-4 sm:gap-5 justify-between items-center lg:items-start 2xl:justify-center 2xl:gap-6 p-4 sm:p-6 md:p-8 rounded-[24px] bg-[#1A2021] border border-[#89A096]/20">
             <span className="bg-[#8AD5B7] uppercase font-poppins w-fit max-w-full rounded-full py-1.5 px-4 sm:px-5 mx-auto -mt-7 sm:-mt-10 relative text-[11px] sm:text-sm md:text-base text-center font-semibold text-[#1E2322]">
@@ -391,11 +394,14 @@ const Page = () => {
         <div className="mx-auto flex flex-col items-center justify-center gap-4 sm:gap-6 lg:gap-12 pb-6 lg:pb-10 w-full">
           <h2 className="section-heading-pill">Why it works for you</h2>
 
-          <img
-            src="/pics/local-law-152-pic3.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
+          <Image
+            src="/PBS%20Assets/inspections/gas-piping-inspection-process.avif"
+            alt="Local Law 152 gas piping inspection process"
+            width={1600}
+            height={505}
+            sizes="(max-width:768px) 92vw, 80vw"
+            quality={80}
+            loading="lazy"
             className="w-[92%] sm:w-[80%] h-auto object-cover object-right-top mx-auto"
           />
         </div>
@@ -411,11 +417,13 @@ const Page = () => {
           <div className="w-full lg:w-[45%] 2xl:w-[40%] 3xl:w-[30%] flex items-end justify-center relative mt-0 sm:-mt-10 lg:mt-0 z-10">
             <Image
               src={whyPBS.img}
-              alt="building"
-              width={600}
-              height={800}
-              priority
-              className="w-[88%] sm:w-[78%] lg:w-[130%] mx-auto h-auto lg:h-full object-cover object-top grayscale mix-blend-luminosity"
+              alt={whyPBS.imgAlt || "Licensed master plumber performing an NYC gas piping inspection"}
+              width={596}
+              height={502}
+              sizes="(max-width:1024px) 88vw, 45vw"
+              quality={80}
+              loading="lazy"
+              className="w-[88%] sm:w-[78%] lg:w-[130%] mx-auto h-auto lg:h-full aspect-[596/502] object-cover object-top grayscale mix-blend-luminosity"
             />
           </div>
 

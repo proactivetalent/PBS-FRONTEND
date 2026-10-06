@@ -22,7 +22,8 @@ module.exports = {
           (dirent) =>
             dirent.isDirectory() &&
             !dirent.name.startsWith("_") &&
-            !dirent.name.startsWith("[")
+            !dirent.name.startsWith("[") &&
+            dirent.name !== "layouts"
         )
         .map((dirent) => dirent.name);
     };
@@ -30,7 +31,16 @@ module.exports = {
     // Dynamic route slugs
     const blogSlugs = getSlugsFromDir("src/app/blog");
     const localLawGuideSlugs = getSlugsFromDir("src/app/local-law-guide");
-    const alertSystemGuideSlugs = getSlugsFromDir("src/app/alert-system-guide");
+    // Alert guides are static data (not nested route folders)
+    const alertSystemGuideSlugs = [
+      "understanding-pbs-alert-system",
+      "add-manage-properties",
+      "manage-your-property-profile",
+      "managing-property-profile",
+      "understanding-and-managing-your-pbs-alerts",
+      "ticket-system-and-support",
+      "hpd-mailing-guide",
+    ];
 
     return [
       // --------------------

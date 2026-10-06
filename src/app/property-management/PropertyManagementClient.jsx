@@ -59,11 +59,14 @@ const Page = () => {
       <section className="px-4 sm:px-6 md:px-10 xl:px-16 pt-8 sm:pt-10 md:pt-16 lg:pt-24 text-[#DCE2E2] w-full">
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between 2xl:justify-center gap-6 lg:gap-10 2xl:gap-16 lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto pb-6 lg:pb-10">
           <Image
-            src="/pics/p-management-pic3.png"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none lg:w-[45%] h-auto object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+            src="/PBS%20Assets/services/nyc-property-management-hero.avif"
+            alt="Property manager overseeing a New York City residential building"
+            width={636}
+            height={380}
+            sizes="(max-width:768px) 100vw, 50vw"
+            quality={80}
+            priority
+            className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none lg:w-[45%] h-auto aspect-[636/380] object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[55%] flex flex-col gap-3 sm:gap-4 justify-center items-center lg:items-start 2xl:justify-center 2xl:gap-6 rounded-2xl bg-[#1E2322] p-4 sm:p-6">
             <h2 className="text-2xl sm:text-3xl lg:text-[40px] text-center lg:text-left font-semibold text-[#E4E4E4] uppercase font-conthrax leading-tight">
@@ -106,10 +109,13 @@ const Page = () => {
             </p>
             <Image
               src={Div2_Section1.img}
-              alt="Inspection Services"
-              width={500}
-              height={500}
-              className="w-[70%] sm:w-[60%] md:w-[40%] lg:w-[80%] xl:w-[75%] 2xl:w-[60%] 3xl:w-[50%] h-auto object-cover lg:mx-0 mx-auto mix-blend-luminosity mt-1 md:mt-0"
+              alt={Div2_Section1.imgAlt}
+              width={423}
+              height={210}
+              sizes="(max-width:768px) 70vw, 25vw"
+              quality={80}
+              loading="lazy"
+              className="w-[70%] sm:w-[60%] md:w-[40%] lg:w-[80%] xl:w-[75%] 2xl:w-[60%] 3xl:w-[50%] h-auto aspect-[423/210] object-cover lg:mx-0 mx-auto mix-blend-luminosity mt-1 md:mt-0"
             />
           </div>
         </div>
@@ -227,15 +233,19 @@ const Page = () => {
                   className="w-full"
                 >
                   <div className="w-full max-w-[210px] sm:max-w-[250px] mx-auto rounded-2xl p-3 glass-morphism-glow">
-                    <div className="relative overflow-hidden rounded-xl">
+                    <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
                       <div className="absolute inset-0 z-10" />
-                    <Image
-                      src={location.cityImage}
-                      alt={location.cityName}
-                      width={320}
-                      height={240}
-                      className="w-full h-[200px] sm:h-[200px] object-cover grayscale"
-                    />
+                      <Image
+                        src={location.cityImage}
+                        alt=""
+                        width={640}
+                        height={480}
+                        sizes="(max-width:640px) 210px, 250px"
+                        quality={80}
+                        loading="lazy"
+                        className="w-full h-full object-cover grayscale"
+                        aria-hidden="true"
+                      />
                       <p className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 text-[#DCE2E2] text-lg sm:text-xl font-semibold font-conthrax uppercase tracking-wide whitespace-nowrap">
                         {location.cityName}
                       </p>

@@ -53,7 +53,7 @@ const Footer = () => {
             <div className="shrink-0 lg:max-w-[min(100%,380px)]">
               <Link href="/" className="inline-block w-full sm:w-[74px]">
                 <CustomImage
-                  src="/pics/LOGO.png"
+                  src="/PBS%20Assets/shared/pbs-nyc-logo.svg"
                   alt="PBS Proactive Building Solutions"
                   width={220}
                   height={80}

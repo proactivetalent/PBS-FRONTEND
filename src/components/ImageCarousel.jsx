@@ -9,8 +9,8 @@ const ImageCarousel = () => {
 
   const imgCarousel = [
     ["/pics/service group 37.png"],
-    ["/pics/serviceVector.png","/pics/service group 46.png"],
-    ["/pics/serviceVector.png", "/pics/service group 48.png"],
+    ["/PBS%20Assets/shared/trust-badges.svg","/pics/service group 46.png"],
+    ["/PBS%20Assets/shared/trust-badges.svg", "/pics/service group 48.png"],
     ["/pics/service group 40.png"],
     ["/pics/service group 45.png","/pics/service group 45-1.png"],
     ["/pics/service group 42.png"],

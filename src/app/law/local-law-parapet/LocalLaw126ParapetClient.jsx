@@ -18,6 +18,7 @@ import { DotIcon } from "lucide-react";
 import CTA2 from "@/components/CTA2";
 import CTA from "@/components/CTA";
 import ImageCarousel from "@/components/ImageCarousel";
+import SectionArrow from "@/components/SectionArrow";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { section01, Div2_Sec1, WhoNeedsInspections, complianceDetails, Process, WhyPBS } from "./data"; // Import data objects
@@ -49,11 +50,14 @@ const Page = () => {
       <section className=" pt-8 sm:pt-10 md:pt-16 lg:pt-20 flex flex-col gap-6 text-[#DCE2E2] lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto py-8 sm:py-10">
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-6 lg:gap-10 2xl:justify-center 2xl:gap-16 w-full pb-8 lg:pb-16">
           <Image
-            src="/pics/local-law-parapet-pic2.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none lg:w-[45%] h-auto object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+            src="/PBS%20Assets/inspections/nyc-local-law-126-parapet-inspection.avif"
+            alt="Inspector assessing a New York City rooftop parapet"
+            width={688}
+            height={378}
+            sizes="(max-width:768px) 100vw, 50vw"
+            quality={80}
+            priority
+            className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none lg:w-[45%] h-auto aspect-[688/378] object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[55%] relative flex flex-col gap-4 sm:gap-5 justify-between items-center lg:items-start 2xl:justify-center 2xl:gap-6 p-4 sm:p-6 md:p-8 rounded-[24px] bg-[#1A2021] border border-[#89A096]/20">
             <span className="bg-[#8AD5B7] uppercase font-poppins w-auto rounded-full py-1.5 px-4 sm:px-5 mx-auto -mt-7 sm:-mt-10 relative text-xs sm:text-sm md:text-base text-center font-semibold text-[#1E2322]">
@@ -139,7 +143,7 @@ const Page = () => {
                 key={index}
                 className="flex items-center glass-morphism-glow justify-start gap-4 sm:gap-6 rounded-2xl p-4 sm:p-6 w-full sm:w-[90%] lg:w-2/3 mx-auto"
               >
-                <img src="/pics/arrow.png" className="w-5 sm:w-6 h-auto" />
+                <SectionArrow className="w-5 sm:w-6 h-auto shrink-0 text-[#8AD4B6]" />
                 <p className="text-[#DFDFDF] text-sm sm:text-base lg:text-xl font-semibold w-full">
                   {item}
                 </p>
@@ -288,10 +292,13 @@ const Page = () => {
                 <div className={`w-[80%] sm:w-[65%] md:w-[60%] lg:w-[30%] ${index == 0 ? "xl:w-[30%]" : "xl:w-[20%]"} h-auto flex-shrink-0 flex items-center`}>
                   <Image
                     src={item.img}
-                    alt={item.data.title}
-                    width={500}
-                    height={500}
-                    className={`w-full h-full object-contain ${index == 0 ? "" : "mix-blend-luminosity"}`}
+                    alt={item.imgAlt || item.data.title}
+                    width={item.width || 500}
+                    height={item.height || 500}
+                    sizes="(max-width:1024px) 80vw, 50vw"
+                    quality={80}
+                    loading="lazy"
+                    className={`w-full h-auto object-contain ${index == 0 ? "" : "mix-blend-luminosity"}`}
                   />
                 </div>
 

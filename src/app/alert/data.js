@@ -19,7 +19,8 @@ export const section01 = {
       "Customization: Alerts are ranked by urgency or department.",
       "Multi-Channel Delivery: Receive alerts via email, SMS, or directly in your portal",
     ],
-    img: "/pics/alert-pic1.avif",
+    img: "/PBS%20Assets/alert-system/pbs-alert-dashboard-preview.avif",
+    imgAlt: "PBS Alert System dashboard showing property violations and compliance deadlines",
     imgArray: [
       {
         img: "/pics/alert-pic10.avif",
@@ -57,19 +58,19 @@ export const section2 = {
     items: [
       {
         text: "Address Search: Enter an address for instant results.",
-        img: "/pics/alert-ways-1.avif",
+        img: "/PBS%20Assets/alert-system/property-address-search.svg",
       },
       {
         text: "BIN Lookup: Search by building Identification Number (Pull full property histories from DOB records)",
-        img: "/pics/alert-ways-2.avif",
+        img: "/PBS%20Assets/alert-system/building-identification-number-lookup.svg",
       },
       {
         text: "Agent Assistance: Request help from our PBS team",
-        img: "/pics/alert-ways-3.avif",
+        img: "/PBS%20Assets/alert-system/pbs-agent-assistance.svg",
       },
       {
         text: "Bulk Upload: Add multiple properties via CSV for large portfolios.",
-        img: "/pics/alert-ways-4.avif",
+        img: "/PBS%20Assets/alert-system/bulk-property-upload.svg",
       },
       // {
       //   text: "Remove Properties: Instantly archive sold or transferred properties while retaining historical records.",

@@ -363,15 +363,19 @@ const Page = () => {
                   className="w-full"
                 >
                   <div className="w-full max-w-[210px] sm:max-w-[250px] mx-auto rounded-2xl p-3 glass-morphism-glow">
-                    <div className="relative overflow-hidden rounded-xl">
+                    <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
                       <div className="absolute inset-0 z-10" />
-                    <Image
-                      src={location.cityImage}
-                      alt={location.cityName}
-                      width={320}
-                      height={240}
-                      className="w-full h-[200px] sm:h-[200px] object-cover grayscale"
-                    />
+                      <Image
+                        src={location.cityImage}
+                        alt=""
+                        width={640}
+                        height={480}
+                        sizes="(max-width:640px) 210px, 250px"
+                        quality={80}
+                        loading="lazy"
+                        className="w-full h-full object-cover grayscale"
+                        aria-hidden="true"
+                      />
                       <p className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 text-[#DCE2E2] text-lg sm:text-xl font-semibold font-conthrax uppercase tracking-wide whitespace-nowrap">
                         {location.cityName}
                       </p>

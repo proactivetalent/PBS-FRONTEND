@@ -6,39 +6,45 @@ import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import HeroCarousel from "@/home-page/HeroCarousel";
 
-// Define the hero sections array with 3 images
 const heroInfo = [
   {
     bg: "/PBS Assets/homepage/herosection/hero-bg.png",
-    img: "/PBS Assets/homepage/herosection/owner.avif",
+    img: "/PBS%20Assets/homepage/nyc-owner-representative-hero.avif",
+    imgAlt:
+      "Owner representative overseeing a New York City construction project",
     text1: "Owner Representative",
     text2: "Simplify your Construction Journey with Expert Oversight",
-    text3: "Avoid the stress of managing contractors, budgets, and timelines. Ensure accountability, quality, and compliance for your projects.",
+    text3:
+      "Avoid the stress of managing contractors, budgets, and timelines. Ensure accountability, quality, and compliance for your projects.",
     text4: "Let us handle the Hassle, Start your Project Right",
     cta: "Learn More",
-    ctaLink: "/owner-representative"
+    ctaLink: "/owner-representative",
   },
   {
     bg: "/PBS Assets/homepage/herosection/hero-bg.png",
-    img: "/PBS Assets/homepage/herosection/property.avif",
+    img: "/PBS%20Assets/homepage/nyc-property-management-hero.avif",
+    imgAlt: "New York City residential property managed by PBS",
     text1: "Property Management",
     text2: "Hassle-Free Management for Busy Owners",
-    text3: "Streamline maintenance, tenant relations, and compliance. Focus on growth, not daily headaches.",
+    text3:
+      "Streamline maintenance, tenant relations, and compliance. Focus on growth, not daily headaches.",
     cta: "Learn More",
-    ctaLink: "/property-management"
+    ctaLink: "/property-management",
   },
-   {
+  {
     bg: "/PBS Assets/homepage/herosection/hero-bg.png",
-    img: "/PBS Assets/homepage/herosection/compliance.avif",
+    img: "/PBS%20Assets/homepage/nyc-compliance-inspection-services-hero.avif",
+    imgAlt:
+      "NYC building facade representing compliance inspection services",
     text1: "Compliance Inspection Services",
     text2: "All major Inspection services addressed",
-    text3: "Our Inspection Services includes all major Departments prioritized Compliance violations (LL11, LL126 Parking Inspection, LL126 Parapet Inspection, LL1152, Sprinkler Hydrostatic Test, Boiler Inspection, Elevator Inspection)",
+    text3:
+      "Our Inspection Services includes all major Departments prioritized Compliance violations (LL11, LL126 Parking Inspection, LL126 Parapet Inspection, LL1152, Sprinkler Hydrostatic Test, Boiler Inspection, Elevator Inspection)",
     cta: "Learn More",
-    ctaLink: "/inspection-services"
+    ctaLink: "/inspection-services",
   },
 ];
 
-// Custom Next Arrow Component
 function SampleNextArrow(props) {
   const { onClick } = props;
   return (
@@ -51,7 +57,6 @@ function SampleNextArrow(props) {
   );
 }
 
-// Custom Prev Arrow Component
 function SamplePrevArrow(props) {
   const { onClick } = props;
   return (
@@ -68,21 +73,19 @@ const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const sliderRef = React.useRef(null);
 
-  // Handle dot click navigation
   const handleDotClick = (index) => {
     if (sliderRef.current) {
       sliderRef.current.slickGoTo(index);
     }
   };
 
-  // Slick carousel settings
   const settings = {
     dots: false,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    arrows: true, // Enable arrows
+    arrows: true,
     autoplay: true,
     autoplaySpeed: 4000,
     nextArrow: <SampleNextArrow />,
@@ -93,21 +96,23 @@ const Hero = () => {
   return (
     <Slider ref={sliderRef} {...settings} className="relative">
       {heroInfo.map((heroData, index) => (
-        <HeroCarousel 
-          key={index} 
-          bg={heroData.bg} 
-          img={heroData.img} 
-          text1={heroData.text1} 
-          text2={heroData.text2} 
-          text3={heroData.text3} 
-          text4={heroData?.text4} 
-          cta={heroData.cta} 
+        <HeroCarousel
+          key={index}
+          bg={heroData.bg}
+          img={heroData.img}
+          imgAlt={heroData.imgAlt}
+          text1={heroData.text1}
+          text2={heroData.text2}
+          text3={heroData.text3}
+          text4={heroData?.text4}
+          cta={heroData.cta}
           ctaLink={heroData.ctaLink}
           currentSlide={currentSlide}
           totalSlides={heroInfo.length}
           onDotClick={handleDotClick}
+          priority={index === 0}
         />
-      ))}   
+      ))}
     </Slider>
   );
 };

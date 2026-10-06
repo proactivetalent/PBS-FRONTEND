@@ -71,11 +71,14 @@ const Page = () => {
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 md:gap-10 2xl:gap-16 w-full">
 
           <Image
-            src="/pics/local-law-11-pic1.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none lg:w-[40%] h-auto object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+            src="/PBS%20Assets/inspections/nyc-local-law-11-facade-inspection.avif"
+            alt="QEWI facade inspection of a New York City building"
+            width={698}
+            height={378}
+            sizes="(max-width:768px) 100vw, 50vw"
+            quality={80}
+            priority
+            className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none lg:w-[40%] h-auto aspect-[698/378] object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[55%] bg-[#1E2322] flex flex-col gap-3 sm:gap-4 justify-between items-center lg:items-start 2xl:justify-center 2xl:gap-6 p-4 sm:p-6 rounded-2xl sm:rounded-[16px]">
           <span className="bg-[#8AD5B7] uppercase font-poppins w-fit max-w-full rounded-full py-1.5 px-4 sm:px-5 mx-auto -mt-7 sm:-mt-10 relative text-[11px] sm:text-sm md:text-base text-center font-semibold text-[#1E2322]">
@@ -147,11 +150,14 @@ const Page = () => {
         <div className="flex flex-col lg:flex-row items-stretch justify-between w-full glass-morphism-glow py-3 px-6 lg:py-10 lg:px-20 gap-6 lg:gap-12 rounded-[20px]">
           <div className="flex-1 w-full lg:w-[50%] flex flex-col justify-between items-center lg:items-start gap-3 rounded-2xl">
             <Image
-              src="/pics/local-law-11-pic2.avif"
-              alt="Inspection Services"
-              width={500}
-              height={500}
-              className="w-full sm:max-h-[250px] lg:max-h-[200px] object-contain mx-auto lg:mx-0 mix-blend-luminosity relative left-[10%] md:left-0 rotate-[-5deg]"
+              src="/PBS%20Assets/inspections/facade-inspection-new-york-city.avif"
+              alt="New York City building facade inspected for Local Law 11 compliance"
+              width={343}
+              height={223}
+              sizes="(max-width:768px) 100vw, 50vw"
+              quality={80}
+              loading="lazy"
+              className="w-full sm:max-h-[250px] lg:max-h-[200px] aspect-[343/223] object-contain mx-auto lg:mx-0 mix-blend-luminosity relative left-[10%] md:left-0 rotate-[-5deg]"
             />
             <h2 className="text-2xl sm:text-3xl lg:text-[40px] text-center md:text-left font-semibold text-[#DCE2E2] font-conthrax uppercase">
               The Backstory
@@ -208,12 +214,15 @@ const Page = () => {
                 className="flex flex-col items-center md:items-start gap-4 sm:gap-5 p-4 sm:p-8 mx-1 sm:mx-0 rounded-2xl glass-morphism-glow"
               >
                 {service?.img && (
-                  <div className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-48 lg:h-48 rounded-full overflow-hidden">
-                    <img
+                  <div className="shrink-0 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-48 lg:h-48 rounded-full overflow-hidden relative aspect-square">
+                    <Image
                       src={service.img}
-                      alt={service.heading}
-                      width={150}
-                      height={150}
+                      alt={service.imgAlt || service.heading}
+                      width={666}
+                      height={666}
+                      sizes="(max-width:768px) 112px, 192px"
+                      quality={80}
+                      loading="lazy"
                       className="w-full h-full object-cover mix-blend-luminosity"
                     />
                   </div>
@@ -283,11 +292,15 @@ const Page = () => {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5, delay: 3 * 0.1 }}
         >
-          <img
-            src="/pics/local-law-11-pic61.avif"
-            alt="Inspection Services"
-
-            className="w-full sm:w-[90%] 3xl:w-[75%] object-contain mx-auto"
+          <Image
+            src="/PBS%20Assets/inspections/facade-swarm-condition-classification.avif"
+            alt="Facade condition classified as safe, SWARMP, or unsafe"
+            width={1200}
+            height={573}
+            sizes="(max-width:768px) 100vw, 90vw"
+            quality={80}
+            loading="lazy"
+            className="w-full sm:w-[90%] 3xl:w-[75%] h-auto object-contain mx-auto"
           />
         </motion.div>
 
@@ -300,11 +313,13 @@ const Page = () => {
           <div className="w-full lg:w-[45%] 2xl:w-[40%] 3xl:w-[30%] flex items-end justify-center relative -mt-4 sm:-mt-10 lg:-mt-32 z-10">
             <Image
               src={whyPBS.img}
-              alt="building"
-              width={600}
-              height={800}
-              priority
-              className="w-[95%] sm:w-[88%] mx-auto lg:w-[130%] h-full object-cover object-top grayscale mix-blend-luminosity"
+              alt={whyPBS.imgAlt || "PBS facade inspection expertise"}
+              width={661}
+              height={639}
+              sizes="(max-width:1024px) 95vw, 40vw"
+              quality={80}
+              loading="lazy"
+              className="w-[95%] sm:w-[88%] mx-auto lg:w-[130%] h-auto aspect-[661/639] object-cover object-top grayscale mix-blend-luminosity"
             />
           </div>
 

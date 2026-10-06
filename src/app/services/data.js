@@ -10,7 +10,9 @@ export const services = [
   {
     id: 1,
     title: "Owner Representatives",
-    icon: "/pics/service1.avif", 
+    icon: "/PBS%20Assets/services/nyc-owner-representative-services.avif",
+    iconAlt:
+      "Owner representative coordinating a New York City property project",
     description:
       "We act as your voice in property management, advocating for your interests in compliance, inspections, and cost optimization. From liaising with contractors to resolving violations, we simplify complexity.",
     sections: [
@@ -23,7 +25,9 @@ export const services = [
   {
     id: 2,
     title: "Compliance Inspection Services",
-    icon: "/pics/service2.avif",
+    icon: "/PBS%20Assets/services/nyc-compliance-inspection-services.avif",
+    iconAlt:
+      "NYC building compliance inspectors reviewing blueprints on a construction site",
     description:
       "Stay ahead of NYC’s stringent building codes with our certified inspections for facades, elevators, gas lines, and fire safety systems.",
     sections: [
@@ -35,7 +39,9 @@ export const services = [
   {
     id: 3,
     title: "Property Management",
-    icon: "/pics/service4.avif",
+    icon: "/PBS%20Assets/services/nyc-property-management-services.avif",
+    iconAlt:
+      "Property management services for New York City residential buildings",
     description:
     "End-to-End management for residential and commercial properties, ensuring profitability, compliance, and tenant satisfaction. End-to-End management for residential and commercial properties, ensuring profitability, compliance, and tenant satisfaction.",
     sections: [
@@ -48,7 +54,9 @@ export const services = [
   {
     id: 4,
     title: "Expediting Services",
-    icon: "/pics/service3.avif",
+    icon: "/PBS%20Assets/services/nyc-permit-expediting-services.avif",
+    iconAlt:
+      "Permit expediting and agency coordination for an NYC project",
     description:
       "Fast-track permits and approvals for construction projects, renovations, and system upgrades. PBS expedites the permit approval process, providing clients with a faster route to project completion, eliminating bottlenecks, and ensuring adherence to project timelines.",
     sections: [
@@ -91,8 +99,9 @@ export const sections = [
     id: 2,
     title: "DOB",
     description: `The DOB maintains strict oversight over all constructions, renovations, and occupancy processes in NYC. From structural work to inspections, even minor oversights can trigger violations. Proper documentation and scheduling are essential for seamless project execution and long-term compliance.`,
-    image:
-      "/pics/service section3-2.avif",
+    image: "/PBS%20Assets/services/nyc-dob-compliance-support.avif",
+    imageAlt:
+      "NYC Department of Buildings official overseeing a construction project",
     details: [
       {
         title: "Consequences of overlooking Compliance",

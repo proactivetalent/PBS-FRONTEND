@@ -19,6 +19,7 @@ import Image from "next/image";
 import { DotIcon } from "lucide-react";
 import CTA2 from "@/components/CTA2";
 import ImageCarousel from "@/components/ImageCarousel";
+import SectionArrow from "@/components/SectionArrow";
 import { section01, List_Sec1, Compliance_Deadlines, WhatThisMeans, keyTakeaways, WhyItMatter, whyPBS, timelineItems } from "./data";
 
 const Page = () => {
@@ -49,11 +50,14 @@ const Page = () => {
       <section className="pt-8 sm:pt-10 md:pt-16 lg:pt-20 flex flex-col gap-6 text-[#DCE2E2] lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto py-8 sm:py-10">
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-6 lg:gap-10 2xl:justify-center 2xl:gap-16 w-full pb-8 lg:pb-16">
           <Image
-            src="/pics/local-law-parking-pic1.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none lg:w-[45%] h-auto object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+            src="/PBS%20Assets/inspections/nyc-local-law-126-parking-garage-inspection.avif"
+            alt="Structural inspection of an NYC parking garage"
+            width={694}
+            height={382}
+            sizes="(max-width:768px) 100vw, 45vw"
+            quality={80}
+            priority
+            className="w-full max-w-[420px] sm:max-w-[500px] lg:max-w-none lg:w-[45%] h-auto aspect-[694/382] object-cover rounded-[16px] mb-2 sm:mb-4 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
           <div className="w-full lg:w-[55%] relative flex flex-col gap-4 sm:gap-5 justify-between items-center lg:items-start 2xl:justify-center 2xl:gap-6 p-4 sm:p-6 md:p-8 rounded-[24px] bg-[#1A2021] border border-[#89A096]/20">
             <span className="bg-[#8AD5B7] uppercase font-poppins w-auto rounded-full py-1.5 px-4 sm:px-5 mx-auto -mt-7 sm:-mt-10 relative text-xs sm:text-sm md:text-base text-center font-semibold text-[#1E2322]">
@@ -223,7 +227,14 @@ const Page = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 items-stretch gap-4 sm:gap-6 lg:gap-10 w-full sm:w-[95%] mx-auto">
             <div className="w-full h-full flex flex-col items-stretch text-center md:text-left justify-start gap-4 sm:gap-6 glass-morphism-glow p-4 sm:p-6 lg:p-10 rounded-[16px]">
-              <img src="/pics/local-law-parking-pic6.png" alt="icon" className="w-12 h-12 sm:w-16 sm:h-16 self-start" />
+              <img
+                src="/PBS%20Assets/inspections/community-district-map.svg"
+                alt=""
+                aria-hidden="true"
+                width={48}
+                height={48}
+                className="w-12 h-12 sm:w-16 sm:h-16 self-start"
+              />
               <h2 className="text-[#DCE2E2] text-xl sm:text-2xl font-semibold w-full mx-auto xl:mx-0">
                 {WhatThisMeans.first.title}
               </h2>
@@ -233,7 +244,14 @@ const Page = () => {
             </div>
 
             <div className="flex flex-col items-start justify-start gap-4 sm:gap-6 w-full h-full glass-morphism-glow p-4 sm:p-6 lg:p-10 rounded-[16px]">
-              <img src="/pics/local-law-parking-pic5.png" alt="icon" className="w-12 h-12 sm:w-16 sm:h-16 self-start" />
+              <img
+                src="/PBS%20Assets/inspections/inspection-deadline.svg"
+                alt=""
+                aria-hidden="true"
+                width={48}
+                height={48}
+                className="w-12 h-12 sm:w-16 sm:h-16 self-start"
+              />
               <h4 className="text-[#DCE2E2] text-xl sm:text-2xl text-center md:text-left font-semibold w-full">
                 {WhatThisMeans.second.title}
               </h4>
@@ -261,11 +279,14 @@ const Page = () => {
 
         <div className="w-full mx-auto flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-6 sm:gap-8 lg:gap-12 pt-10 sm:pt-12 lg:pt-16">
           <Image
-            src="/pics/local-law-parking-pic2.png"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-[75%] sm:w-[60%] lg:w-[40%] xl:w-[25%] 2xl:w-[20%] h-auto object-contain rounded-lg mb-2 sm:mb-4 lg:mb-0 mx-auto"
+            src="/PBS%20Assets/inspections/parking-garage-structural-inspection.avif"
+            alt="Key graphic highlighting Local Law 126 parking garage compliance takeaways"
+            width={330}
+            height={278}
+            sizes="(max-width:768px) 75vw, 25vw"
+            quality={80}
+            loading="lazy"
+            className="w-[75%] sm:w-[60%] lg:w-[40%] xl:w-[25%] 2xl:w-[20%] h-auto aspect-[330/278] object-contain rounded-lg mb-2 sm:mb-4 lg:mb-0 mx-auto"
           />
           <div className="text-left w-full lg:w-[60%] xl:w-[70%] 2xl:w-[70%] flex flex-col items-start justify-center gap-3 sm:gap-6 p-4 sm:p-6 lg:p-10 bg-[#1E2322] rounded-3xl">
             {/* Key takeaways heading */}
@@ -420,7 +441,7 @@ const Page = () => {
                 key={index}
                 className="flex items-start sm:items-center justify-center glass-morphism-glow gap-3 sm:gap-6 rounded-2xl p-4 sm:p-6 w-full sm:w-[92%] mx-auto"
               >
-                <img src="/pics/arrow.png" className="w-4 h-4 sm:w-10 sm:h-6 mt-1 sm:mt-0 flex-shrink-0" />
+                <SectionArrow className="w-4 h-4 sm:w-10 sm:h-6 mt-1 sm:mt-0 shrink-0 text-[#8AD4B6]" />
                 <p className="text-[#DFDFDF] text-sm sm:text-base lg:text-xl font-semibold leading-relaxed w-full">
                   {item}
                 </p>
@@ -434,11 +455,13 @@ const Page = () => {
           <div className="w-full lg:w-[45%] xl:w-1/2 2xl:w-[50%] 3xl:w-[50%] flex items-end">
             <Image
               src={whyPBS.img}
-              alt="building"
-              width={600}
-              height={800}
-              priority
-              className="relative w-[90%] sm:w-[75%] md:w-2/3 lg:w-full mx-auto h-auto lg:h-full object-contain lg:object-cover rounded-[16px] mix-blend-luminosity"
+              alt={whyPBS.imgAlt || "PBS parking garage compliance inspection experts"}
+              width={613}
+              height={502}
+              sizes="(max-width:1024px) 90vw, 45vw"
+              quality={80}
+              loading="lazy"
+              className="relative w-[90%] sm:w-[75%] md:w-2/3 lg:w-full mx-auto h-auto lg:h-full aspect-[613/502] object-contain lg:object-cover rounded-[16px] mix-blend-luminosity"
             />
           </div>
 

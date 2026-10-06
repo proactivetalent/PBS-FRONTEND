@@ -49,7 +49,16 @@ const Page = () => {
         <div className="w-full rounded-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-[460px_minmax(0,1fr)] gap-4 sm:gap-6 lg:gap-10 items-stretch">
             <div className="w-full min-h-[180px] sm:min-h-[220px] md:min-h-[260px] flex items-center justify-center mix-blend-luminosity">
-              <img src="/pics/alert-img1.avif" alt="" className="w-[85%] sm:w-[75%] lg:w-full h-auto object-cover" />
+              <Image
+                src="/PBS%20Assets/alert-system/pbs-alert-system-hero.avif"
+                alt="PBS Alert System on desktop and mobile devices"
+                width={548}
+                height={400}
+                sizes="(max-width:768px) 100vw, 80vw"
+                quality={85}
+                priority
+                className="w-[85%] sm:w-[75%] lg:w-full h-auto aspect-[548/400] object-cover"
+              />
             </div>
 
             <div className="w-full rounded-xl bg-[#1E2322] p-4 sm:p-12 flex flex-col gap-3 sm:gap-4">
@@ -108,8 +117,11 @@ const Page = () => {
               <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent z-10" />
               <Image
                 src={section01.div2.img}
-                alt="Alert dashboard preview"
+                alt={section01.div2.imgAlt || "PBS Alert System dashboard showing property violations and compliance deadlines"}
                 fill
+                sizes="(max-width:768px) 100vw, 80vw"
+                quality={85}
+                loading="lazy"
                 className="object-contain mix-blend-luminosity"
               />
             </div>
@@ -118,12 +130,15 @@ const Page = () => {
 
         {/* Card 03: Supporting feature snippets */}
         <div className="pt-1 sm:pt-2">
-          <img
-            src="/pics/alert-pic2a.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-full  lg:block h-auto object-contain 2xl:object-cover object-right-top mb-6 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
+          <Image
+            src="/PBS%20Assets/alert-system/pbs-alert-coverage-customization.avif"
+            alt="PBS Alert System filters for agency coverage, urgency, and delivery channels"
+            width={1600}
+            height={442}
+            sizes="(max-width:768px) 100vw, 80vw"
+            quality={85}
+            loading="lazy"
+            className="w-full lg:block h-auto aspect-[1600/442] object-contain 2xl:object-cover object-right-top mb-6 lg:mb-0 lg:mx-0 mx-auto mix-blend-luminosity"
           />
 
           <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-10 px-2 sm:px-4 lg:px-6 py-4 sm:py-6">
@@ -193,11 +208,14 @@ const Page = () => {
         <div className="w-full flex flex-col items-center justify-center gap-6 2xl:gap-8">
           <div className="w-full sm:w-[95%] lg:w-[90%] flex flex-col lg:flex-row items-stretch justify-center gap-6 2xl:gap-8 mx-auto glass-morphism-glow mt-8 sm:mt-12 lg:mt-40 mb-8 sm:mb-12 lg:mb-20 rounded-2xl overflow-visible p-4 sm:p-6 lg:p-0">
             <Image
-              src="/pics/alert-pic11a.avif"
-              alt="Inspection Services"
-              width={500}
-              height={500}
-              className="relative z-10 -mt-4 sm:-mt-8 lg:-mt-20 w-full sm:w-[80%] md:w-[60%] lg:w-[40%] h-full object-cover object-right-top mb-0 lg:mx-0 mx-auto"
+              src="/PBS%20Assets/alert-system/pbs-property-portfolio-management.avif"
+              alt="PBS Alert System interface for adding and managing properties"
+              width={1600}
+              height={1284}
+              sizes="(max-width:768px) 100vw, 80vw"
+              quality={85}
+              loading="lazy"
+              className="relative z-10 -mt-4 sm:-mt-8 lg:-mt-20 w-full sm:w-[80%] md:w-[60%] lg:w-[40%] h-auto aspect-[1600/1284] object-cover object-right-top mb-0 lg:mx-0 mx-auto"
             />
             <div className="w-full lg:w-[50%] flex flex-col justify-center items-center lg:items-start py-8">
               <h2 className="text-2xl sm:text-3xl md:text-4xl uppercase xl:leading-tight text-center lg:text-left font-semibold text-[#E4E4E4] font-conthrax">
@@ -229,11 +247,14 @@ const Page = () => {
                 const desc = descParts.join(":").trim();
                 return (
                   <div key={index} className="px-1 sm:px-2 pb-8">
-                    <div className="rounded-[16px] p-4 sm:p-6 bg-[#2A3230] border border-[#8AD5B7]/20">
+                    <div className="rounded-[16px] p-4 sm:p-6 bg-[#2A3230] border border-[#8AD5B7]/20 flex flex-col items-center">
                       <img
                         src={item.img}
-                        alt={title || "Alert feature"}
-                        className="w-full max-w-[92%] sm:max-w-[88%] mx-auto h-auto object-contain rounded-xl"
+                        alt=""
+                        aria-hidden="true"
+                        width={64}
+                        height={64}
+                        className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
                       />
                       <p className="w-full mt-4 text-center flex flex-col items-center gap-1">
                         <span className="text-[#DCE2E2] text-lg sm:text-2xl lg:text-3xl font-semibold font-poppins">
@@ -269,10 +290,15 @@ const Page = () => {
 
           <div className="w-full flex flex-col">
             <div className="overflow-hidden">
-              <img
-                src="/pics/alert/sec03-img1.avif"
-                alt="computer"
-                className="object-contain my-6 w-full"
+              <Image
+                src="/PBS%20Assets/alert-system/pbs-property-card-dashboard.avif"
+                alt="PBS property card dashboard with compliance status and property details"
+                width={1600}
+                height={560}
+                sizes="(max-width:768px) 100vw, 80vw"
+                quality={85}
+                loading="lazy"
+                className="object-contain my-6 w-full h-auto aspect-[1600/560]"
               />
             </div>
 
@@ -320,10 +346,15 @@ const Page = () => {
             <div className="w-full rounded-2xl border border-[#8AD5B7]/70 bg-[#1E2322]/95 px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col lg:flex-row items-center lg:items-stretch gap-5 sm:gap-6 lg:gap-10">
                 <div className="w-full lg:w-[38%] flex items-center justify-center mt-0 sm:-mt-8 lg:-mt-20">
-                  <img
-                    src="/pics/alert/sec03-img2.avif"
-                    alt="Custom property inspections"
-                    className="w-[80%] sm:w-[72%] lg:w-full h-auto object-contain"
+                  <Image
+                    src="/PBS%20Assets/alert-system/custom-property-inspections-dashboard.avif"
+                    alt="PBS dashboard for custom property inspections and deadline reminders"
+                    width={1096}
+                    height={1400}
+                    sizes="(max-width:768px) 80vw, 38vw"
+                    quality={85}
+                    loading="lazy"
+                    className="w-[80%] sm:w-[72%] lg:w-full h-auto aspect-[1096/1400] object-contain"
                   />
                 </div>
 
@@ -353,7 +384,14 @@ const Page = () => {
         <div className="flex flex-col items-center justify-center gap-6 2xl:gap-8 w-full mx-auto my-8 sm:my-12 lg:my-20">
 
           <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-2 section-heading-pill py-3 sm:py-4">
-            <img src="/pics/alert/247.avif" alt="Inspection Services" className="max-h-[68px] sm:max-h-[90px] lg:max-h-[100px] object-contain" />
+            <img
+              src="/PBS%20Assets/alert-system/pbs-alert-system-portal-access.avif"
+              alt=""
+              aria-hidden="true"
+              width={127}
+              height={86}
+              className="max-h-[68px] sm:max-h-[90px] lg:max-h-[100px] w-auto object-contain"
+            />
             <p>Portal Access: Your Command Center</p>
           </div>
           {/* <Image

@@ -90,7 +90,7 @@ const Header = () => {
           {/* Animated Logo Container */}
           <motion.div ref={imageRef} initial={{ scale: 1 }}>
             <CustomImage
-              src="/pics/LOGO.png"
+              src="/PBS%20Assets/shared/pbs-nyc-logo.svg"
               width={100}
               height={100}
               alt="Website Logo"

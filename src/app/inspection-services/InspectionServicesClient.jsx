@@ -46,11 +46,14 @@ const InspectionServices = () => {
 
         <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-6 2xl:justify-center 2xl:gap-16 w-full">
           <Image
-            src="/pics/inspection-services-pic1.avif"
-            alt="Inspection Services"
-            width={500}
-            height={500}
-            className="w-[88%] sm:w-[82%] md:w-[80%] relative left-0 lg:left-0 lg:w-[40%] h-auto px-0 lg:px-12 glass-morphism-glow rounded-[16px] object-contain mb-2 sm:mb-6 md:mb-10 lg:mb-0 lg:mx-0 mx-auto"
+            src="/images/inspections/overview/nyc-building-inspection-compliance.avif"
+            alt="NYC building compliance inspection protecting property safety"
+            width={584}
+            height={464}
+            sizes="(max-width:768px) 100vw, 40vw"
+            quality={80}
+            priority
+            className="w-[88%] sm:w-[82%] md:w-[80%] relative left-0 lg:left-0 lg:w-[40%] h-auto aspect-[584/464] px-0 lg:px-12 glass-morphism-glow rounded-[16px] object-contain mb-2 sm:mb-6 md:mb-10 lg:mb-0 lg:mx-0 mx-auto"
           />
           <div className="w-full lg:w-[55%] bg-[#1E2322] rounded-2xl p-4 sm:p-6 lg:p-12 flex flex-col justify-start items-center lg:items-start text-center lg:text-left">
             <h1 className="text-[#E4E4E4] text-2xl sm:text-3xl lg:text-4xl uppercase font-semibold font-conthrax mb-2 leading-tight">
@@ -134,6 +137,20 @@ const InspectionServices = () => {
                 <h2 className="relative z-10 text-2xl sm:text-3xl font-semibold text-[#8AD5B7] font-poppins uppercase leading-tight">
                   {activeService.subheading}
                 </h2>
+                {activeService.img && (
+                  <div className="relative z-10 w-full max-w-md mx-auto lg:mx-0 rounded-xl overflow-hidden my-2">
+                    <Image
+                      src={activeService.img}
+                      alt={activeService.imgAlt || activeService.heading}
+                      width={1200}
+                      height={800}
+                      sizes="(max-width:1024px) 100vw, 40vw"
+                      quality={80}
+                      loading="lazy"
+                      className="w-full h-auto aspect-[3/2] object-cover"
+                    />
+                  </div>
+                )}
                 <p className="relative z-10 text-sm sm:text-base font-semibold text-[#DFDFDF] leading-relaxed">
                   {activeService.text}
                 </p>
@@ -215,11 +232,13 @@ const InspectionServices = () => {
                   {/* Left visual block */}
                   <Image
                     src={section.img}
-                    alt="image"
-                    width={200}
-                    height={200}
-                    className="w-[180px] sm:w-[220px] md:w-full max-w-[360px] object-cover"
-
+                    alt={section.imgAlt || section.headline}
+                    width={360}
+                    height={290}
+                    sizes="(max-width:768px) 220px, 33vw"
+                    quality={80}
+                    loading="lazy"
+                    className="w-[180px] sm:w-[220px] md:w-full max-w-[360px] h-auto object-cover"
                   />
 
                 </div>
