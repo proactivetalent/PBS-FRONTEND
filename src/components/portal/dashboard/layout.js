@@ -1,6 +1,5 @@
 "use client";
 import Footer2 from "@/components/Footer2";
-import { motion } from "framer-motion";
 import { MenuProvider } from "@/context/MenuContext";
 import { conthrax, gnuolane, poppins } from "@/lib/fonts";
 import { Suspense } from "react";
@@ -14,16 +13,13 @@ export default function DashboardLayout({ children }) {
     <MenuProvider>
       <Suspense fallback={<PageLoader />}>
         <CustomErrorBoundary>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+          <div
             className={`${gnuolane.variable} ${conthrax.variable} ${poppins.variable} antialiased overflow-x-hidden bg-[#37403D] min-h-screen w-screen relative`}
           >
              <Header />
             {children}
             <Footer2 />
-          </motion.div>
+          </div>
         </CustomErrorBoundary>
       </Suspense>
     </MenuProvider>

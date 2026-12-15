@@ -124,7 +124,7 @@ const InspectionServices = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService.id || activeServiceIndex}
-                initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+                initial={{ y: 8 }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
@@ -137,20 +137,6 @@ const InspectionServices = () => {
                 <h2 className="relative z-10 text-2xl sm:text-3xl font-semibold text-[#8AD5B7] font-poppins uppercase leading-tight">
                   {activeService.subheading}
                 </h2>
-                {activeService.img && (
-                  <div className="relative z-10 w-full max-w-md mx-auto lg:mx-0 rounded-xl overflow-hidden my-2">
-                    <Image
-                      src={activeService.img}
-                      alt={activeService.imgAlt || activeService.heading}
-                      width={1200}
-                      height={800}
-                      sizes="(max-width:1024px) 100vw, 40vw"
-                      quality={80}
-                      loading="lazy"
-                      className="w-full h-auto aspect-[3/2] object-cover"
-                    />
-                  </div>
-                )}
                 <p className="relative z-10 text-sm sm:text-base font-semibold text-[#DFDFDF] leading-relaxed">
                   {activeService.text}
                 </p>

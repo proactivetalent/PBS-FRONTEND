@@ -59,7 +59,7 @@ const Header = () => {
     >
       <motion.div
         className="flex bg-[#1E2322] flex-row justify-end items-center w-full h-[60px] lg:h-[100px] pr-3 lg:pr-6"
-        initial={{ opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >

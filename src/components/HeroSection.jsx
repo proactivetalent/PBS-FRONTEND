@@ -54,8 +54,8 @@ const HeroSection = ({
     <section className="text-center relative flex items-center justify-center rounded-xl overflow-hidden py-10 sm:py-12 md:py-16 bg-[#2B3331] text-[#DCE2E2]">
       {/* Background Image */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: bgImage ? 1 : 0 }}
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 1.5, ease: "easeInOut" }}
         className={`absolute inset-0 bg-cover bg-center bg-no-repeat ${bgStyle}`}
         style={{ backgroundImage: `url(${bgImage || "/pics/homebg.png"})` }}
@@ -66,7 +66,7 @@ const HeroSection = ({
       {/* Content Wrapper */}
       <motion.div
         className="relative z-10 w-full max-w-[980px] mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-12 flex flex-col items-center justify-center"
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
       >
@@ -97,7 +97,7 @@ const HeroSection = ({
         {text && (
           <motion.p
             className={`text-sm sm:text-base font-semibold text-[#89A096] font-poppins mb-6 max-w-4xl flex flex-col ${textStyle}`}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
             <span>{text}</span>
@@ -107,7 +107,7 @@ const HeroSection = ({
 
         {button && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
           >

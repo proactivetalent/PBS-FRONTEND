@@ -37,7 +37,7 @@ const Page = () => {
 
           <motion.div
             className="flex flex-col items-center gap-6 sm:gap-8"
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
@@ -46,7 +46,7 @@ const Page = () => {
               <motion.div
                 key={index}
                 className="flex flex-col lg:flex-row items-center lg:items-stretch justify-center w-full gap-4 sm:gap-6 xl:gap-8"
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8 }}
                 viewport={{ once: true, delay: index * 0.1 }}
@@ -98,7 +98,7 @@ const Page = () => {
 
       {/* Section 02: Why These Pillars Matter cards */}
       <motion.section
-        initial={{ opacity: 0 }}
+        initial={false}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
@@ -122,7 +122,7 @@ const Page = () => {
           {coreValues?.map((value, index) => {
             return (
               <motion.div
-                initial={{ opacity: 0, y: 80 }}
+                initial={{ y: 80 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}

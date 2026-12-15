@@ -130,7 +130,7 @@ const Page = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService?.step || activeServiceIndex}
-                initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+                initial={{ y: 8 }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}

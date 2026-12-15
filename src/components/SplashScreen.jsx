@@ -23,14 +23,14 @@ const SplashScreen = () => {
   return (
     <div className="fixed inset-0 bg-[#171717] flex items-center justify-center z-50">
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
         className="text-center"
       >
         {/* Logo with Pulsing Animation */}
         <motion.div
-          initial={{ scale: 0.5, opacity: 0 }} // Start small and invisible
+          initial={{ scale: 0.5 }}
           animate={{
             scale: [1, 1.2, 1], // Pulse between normal size and 20% larger
             opacity: 1, // Fade in to full opacity
@@ -48,7 +48,7 @@ const SplashScreen = () => {
 
         {/* Tagline with Fade-in and Slide-up Animation */}
         <motion.p
-          initial={{ y: 20, opacity: 0 }} // Start below final position and invisible
+          initial={{ y: 20 }}
           animate={{ y: 0, opacity: 1 }} // Move up to final position and fade in
           transition={{
             delay: 0.5, // Start after logo animation begins

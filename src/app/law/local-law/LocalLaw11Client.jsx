@@ -207,7 +207,7 @@ const Page = () => {
             {services.map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 50 }}
+                initial={{ y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -287,7 +287,7 @@ const Page = () => {
       {/* Section 03: Visual highlight and Why PBS CTA block */}
       <section className="flex flex-col gap-5 sm:gap-6 text-[#DCE2E2] lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto py-8 sm:py-10">
         <motion.div className="w-full mt-4 sm:mt-8 mb-10 sm:mb-16"
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ scale: 0.8 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5, delay: 3 * 0.1 }}

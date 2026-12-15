@@ -27,7 +27,7 @@ function ErrorFallback({ error, resetErrorBoundary }) {
       <div className="container mx-auto text-center md:w-[70%] lg:w-[60%]">
         {/* Animated "Oops!" text with scale-in effect */}
         <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
+          initial={{ scale: 0.5 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5 }}
           className="text-8xl py-8 md:py-10 md:text-[240px] font-bold text-brand-bright drop-shadow-glow"
@@ -37,7 +37,7 @@ function ErrorFallback({ error, resetErrorBoundary }) {
 
         {/* Error message section with slide-up animation */}
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
+          initial={{ y: 20 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mb-8"
