@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://pbs.nyc
-
-# Sitemaps
-Sitemap: https://pbs.nyc/sitemap.xml

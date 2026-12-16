@@ -332,6 +332,209 @@ export async function fetchTotalPosts(categoryId = null) {
 }
 
 /**
+ * Categories that must not appear under /blog/[slug] in the sitemap.
+ * Local Law Guides use /local-law-guide/[slug]; Alert guides are static routes.
+ */
+const SITEMAP_EXCLUDED_BLOG_CATEGORY_SLUGS = new Set([
+  'local-law-guide',
+  'alert-system-guide',
+]);
+
+/**
+ * Fetch every published, indexable WordPress post for sitemap generation.
+ * Paginates the public REST API (publish-only). Drafts/private/scheduled are
+ * not returned to unauthenticated clients.
+ *
+ * @returns {Promise<{blogPosts: Array<{slug: string, lastModified?: string}>, localLawGuides: Array<{slug: string, lastModified?: string}>}>}
+ */
+export async function fetchPublishedPostsForSitemap() {
+  const empty = { blogPosts: [], localLawGuides: [] };
+
+  try {
+    const categoriesRes = await fetch(
+      `${WORDPRESS_API_URL}/categories?per_page=100`,
+      { next: { revalidate: 300 } }
+    );
+
+    if (!categoriesRes.ok) {
+      console.error(
+        `Sitemap categories API returned ${categoriesRes.status}: ${categoriesRes.statusText}`
+      );
+      return empty;
+    }
+
+    const categories = await categoriesRes.json();
+    if (!Array.isArray(categories)) {
+      return empty;
+    }
+
+    const slugById = new Map(
+      categories.map((category) => [category.id, category.slug])
+    );
+    const localLawGuideCategoryIds = new Set(
+      categories
+        .filter((category) => category.slug === 'local-law-guide')
+        .map((category) => category.id)
+    );
+
+    const perPage = 100;
+    let page = 1;
+    let totalPages = 1;
+    const rawPosts = [];
+
+    while (page <= totalPages) {
+      const url =
+        `${WORDPRESS_API_URL}/posts?status=publish&per_page=${perPage}` +
+        `&page=${page}` +
+        `&_fields=id,slug,status,type,date,date_gmt,modified,modified_gmt,link,categories,meta`;
+
+      const response = await fetch(url, { next: { revalidate: 300 } });
+
+      if (!response.ok) {
+        console.error(
+          `Sitemap posts API returned ${response.status}: ${response.statusText}`
+        );
+        break;
+      }
+
+      const posts = await response.json();
+      if (!Array.isArray(posts) || posts.length === 0) {
+        break;
+      }
+
+      rawPosts.push(...posts);
+
+      const headerTotalPages = response.headers.get('X-WP-TotalPages');
+      totalPages = headerTotalPages
+        ? parseInt(headerTotalPages, 10) || page
+        : posts.length < perPage
+          ? page
+          : page + 1;
+      page += 1;
+
+      // Safety cap in case headers are missing and the API keeps returning data
+      if (page > 50) {
+        break;
+      }
+    }
+
+    const now = Date.now();
+    const blogPosts = [];
+    const localLawGuides = [];
+    const seenSlugs = new Set();
+
+    for (const post of rawPosts) {
+      if (!isSitemapIndexablePost(post, now)) {
+        continue;
+      }
+
+      if (seenSlugs.has(post.slug)) {
+        continue;
+      }
+      seenSlugs.add(post.slug);
+
+      const entry = {
+        slug: post.slug,
+        lastModified: getPostLastModified(post),
+      };
+
+      const categoryIds = Array.isArray(post.categories) ? post.categories : [];
+      const isLocalLawGuide = categoryIds.some((id) =>
+        localLawGuideCategoryIds.has(id)
+      );
+      const categorySlugs = categoryIds
+        .map((id) => slugById.get(id))
+        .filter(Boolean);
+      const isExcludedBlogCategory = categorySlugs.some((slug) =>
+        SITEMAP_EXCLUDED_BLOG_CATEGORY_SLUGS.has(slug)
+      );
+
+      if (isLocalLawGuide) {
+        localLawGuides.push(entry);
+      } else if (!isExcludedBlogCategory) {
+        blogPosts.push(entry);
+      }
+    }
+
+    return { blogPosts, localLawGuides };
+  } catch (error) {
+    console.error('Error fetching sitemap posts:', error);
+    return empty;
+  }
+}
+
+/**
+ * Whether a WP post should appear in the public sitemap.
+ */
+function isSitemapIndexablePost(post, nowMs = Date.now()) {
+  if (!post?.slug || typeof post.slug !== 'string') {
+    return false;
+  }
+
+  // Public listing should already be publish-only; keep an explicit guard.
+  if (post.status && post.status !== 'publish') {
+    return false;
+  }
+
+  if (post.type && post.type !== 'post') {
+    return false;
+  }
+
+  // Scheduled / not-yet-live posts (date in the future)
+  const publishDate = post.date_gmt || post.date;
+  if (publishDate) {
+    const publishedAt = Date.parse(publishDate);
+    if (!Number.isNaN(publishedAt) && publishedAt > nowMs) {
+      return false;
+    }
+  }
+
+  // Jetpack / WP.com SEO noindex
+  if (post.meta?.jetpack_seo_noindex === true) {
+    return false;
+  }
+
+  // Redirect-like posts: no usable slug path, or WP link is an off-site redirect target
+  if (looksLikeRedirectPost(post)) {
+    return false;
+  }
+
+  return true;
+}
+
+function looksLikeRedirectPost(post) {
+  const link = typeof post.link === 'string' ? post.link : '';
+  if (!link) {
+    return false;
+  }
+
+  try {
+    const url = new URL(link);
+    // Canonical CMS host is fine; anything else is treated as a redirect target.
+    const host = url.hostname.replace(/^www\./, '').toLowerCase();
+    if (host && host !== 'cms.pbs.nyc' && host !== 'pbs.nyc') {
+      return true;
+    }
+  } catch {
+    return true;
+  }
+
+  return false;
+}
+
+function getPostLastModified(post) {
+  const raw = post.modified_gmt || post.modified || post.date_gmt || post.date;
+  if (!raw) {
+    return undefined;
+  }
+  const parsed = Date.parse(raw);
+  if (Number.isNaN(parsed)) {
+    return undefined;
+  }
+  return new Date(parsed).toISOString();
+}
+
+/**
  * Fetch a single post by slug
  * @param {string} slug - Post slug
  * @returns {Promise<Object|null>} Post object or null if not found
