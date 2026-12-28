@@ -1,4 +1,4 @@
-import HomeClient from "./HomeClient";
+import HomeSections from "@/home-page/HomeSections";
 
 const PAGE_URL = "https://pbs.nyc";
 
@@ -134,7 +134,7 @@ export default function HomePage() {
         }}
       />
 
-      <HomeClient />
+      <HomeSections />
     </>
   );
 }

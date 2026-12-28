@@ -70,7 +70,7 @@ const Header = () => {
       <motion.div
         className={`w-full transition-all duration-300 ease-in-out ${
           isScrolled 
-            ? "h-[53px] xl:h-[75px] backdrop-blur-md bg-[#37403D]/50" 
+            ? "h-[53px] xl:h-[75px] backdrop-blur-md bg-[#37403D]/95" 
             : "h-[70px] xl:h-[100px] bg-[#37403D]"
         }`}
       >
@@ -78,7 +78,7 @@ const Header = () => {
         <div className="w-full lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] mx-auto h-full flex flex-row justify-between items-center">
           {/* Logo Container with Click Navigation */}
           <div
-            className="cursor-pointer lg:p-4 pl-0"
+            className="cursor-pointer pl-5 lg:p-4"
             onClick={() => {
               setIsOpen(false);
               router.push("/");
