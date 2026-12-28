@@ -39,7 +39,7 @@ export function processContentWithHeadings(htmlContent) {
       attributes = attributes ? `${attributes} class="scroll-mt-20"` : `class="scroll-mt-20"`;
     }
     
-    return `<h${level}${attributes}>${text}</h${level}>`;
+    return `<h${level} ${attributes.trim()}>${text}</h${level}>`;
   });
   
   return processedContent;

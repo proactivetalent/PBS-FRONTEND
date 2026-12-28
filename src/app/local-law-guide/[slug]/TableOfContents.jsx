@@ -105,29 +105,29 @@ export default function TableOfContents() {
 
   return (
     <div className="lg:sticky lg:top-[25vh] mb-10" style={{ position: 'sticky', top: '25vh' }}>
-      <div className="bg-[#2E3734] rounded-xl p-6 border border-[#8AD5B7]/20 h-[400px] flex flex-col">
-        <h3 className="text-lg font-bold text-[#DCE2E2] font-poppins mb-4 flex items-center gap-2">
-          <ClipboardList className="w-10 h-10 text-[#8AD5B7]" />
-          Table of Contents
-        </h3>
+      <div className="bg-white rounded-2xl p-6 border border-[#E2E7E5] max-h-[70vh] flex flex-col">
+        <h2 className="text-lg font-semibold text-[#1F2624] font-poppins mb-4 flex items-center gap-2">
+          <ClipboardList className="w-10 h-10 text-[#2F5A29]" />
+          On this page
+        </h2>
         <nav className="space-y-2 flex-1 overflow-y-auto overflow-x-hidden">
           {tableOfContents.length > 0 ? (
             tableOfContents.map((item, index) => (
               <button
                 key={index}
                 onClick={() => scrollToHeading(item.id)}
-                className={`w-full text-left text-sm font-poppins transition-colors hover:text-[#8AD5B7] break-words ${
-                  item.level === 1 ? 'text-[#DCE2E2] font-semibold' :
-                  item.level === 2 ? 'text-[#DCE2E2] ml-2' :
-                  item.level === 3 ? 'text-[#89A096] ml-4' :
-                  'text-[#89A096] ml-6'
+                className={`w-full text-left py-1 text-[15px] leading-snug font-poppins transition-colors hover:text-[#2F5A29] break-words ${
+                  item.level === 1 ? 'text-[#1F2624] font-semibold' :
+                  item.level === 2 ? 'text-[#1F2624] ml-2' :
+                  item.level === 3 ? 'text-[#4B5551] ml-4' :
+                  'text-[#4B5551] ml-6'
                 }`}
               >
-                • {item.text}
+                {item.text}
               </button>
             ))
           ) : (
-            <div className="text-[#89A096] text-sm">
+            <div className="text-[#4B5551] text-sm">
               <p className="italic">No headings found in this guide.</p>
             </div>
           )}

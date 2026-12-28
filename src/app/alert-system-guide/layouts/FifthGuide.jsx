@@ -1,4 +1,5 @@
 "use client";
+import { PageHero } from "@/components/site/kit";
 
 import CustomImage from "@/app/CustomImage";
 import { ArrowLeft, CalendarDays, Bookmark } from "lucide-react";
@@ -13,7 +14,7 @@ const formatTextWithBoldLabel = (text) => {
     const afterColon = text.substring(colonIndex + 1);
     return (
       <>
-        <span className="font-semibold text-[#8AD5B7]">{beforeColon}</span>
+        <span className="font-semibold text-[#2F5A29]">{beforeColon}</span>
         {afterColon}
       </>
     );
@@ -28,13 +29,13 @@ const IntroductionModule = ({ module }) => {
     <section className="rounded-3xl">
       <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-center lg:items-start">
         <div className="w-full lg:w-1/2">
-          <h2 className="text-2xl md:text-3xl font-conthrax text-white bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide leading-tight">
+          <h2 className="text-2xl md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold leading-snug">
             {module.heading}
           </h2>
           {module.paragraphs?.map((paragraph, index) => (
             <p
               key={index}
-              className="my-20 text-base text-[#DCE2E2]/90 font-poppins leading-relaxed"
+              className="my-8 text-base text-[#1F2624] font-poppins leading-relaxed"
             >
               {paragraph}
             </p>
@@ -66,13 +67,13 @@ const HowAlertsWorkModule = ({ module }) => {
           />
         </div>
         <div className="w-full lg:w-1/2">
-          <h2 className="text-2xl md:text-3xl font-conthrax text-white bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide leading-tight">
+          <h2 className="text-2xl md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold leading-snug">
             {module.heading}
           </h2>
           {module.paragraphs?.map((paragraph, index) => (
             <p
               key={index}
-              className="mt-6 text-base text-[#DCE2E2]/90 font-poppins leading-relaxed"
+              className="mt-6 text-base text-[#1F2624] font-poppins leading-relaxed"
             >
               {paragraph}
             </p>
@@ -112,7 +113,7 @@ const FunctionsModule = ({ module }) => {
     if (!Array.isArray(items) || items.length === 0) return null;
 
     return (
-      <ol className="my-4 list-disc list-inside marker:text-[#8AD5B7] marker:font-semibold">
+      <ol className="my-4 list-disc list-inside marker:text-[#2F5A29] marker:font-semibold">
         {items.map((rawItem, index) => {
           const itemData = typeof rawItem === "string" ? { text: rawItem } : rawItem || {};
           const itemText = itemData.text;
@@ -123,12 +124,12 @@ const FunctionsModule = ({ module }) => {
           }
 
           return (
-            <li key={index} className="text-base text-[#B3C1BD] font-poppins leading-relaxed">
+            <li key={index} className="text-base text-[#4B5551] font-poppins leading-relaxed">
               {formatTextWithBoldLabel(itemText)}
               {subpoints.length > 0 && (
-                <ul className="ml-6 list-disc list-inside marker:text-[#8AD5B7] text-sm md:text-base">
+                <ul className="ml-6 list-disc list-inside marker:text-[#2F5A29] text-sm md:text-base">
                   {subpoints.map((subpoint, subIndex) => (
-                    <li key={subIndex} className="text-[#B3C1BD] font-poppins leading-relaxed">
+                    <li key={subIndex} className="text-[#4B5551] font-poppins leading-relaxed">
                       {formatTextWithBoldLabel(subpoint)}
 
                     </li>
@@ -196,13 +197,13 @@ const FunctionsModule = ({ module }) => {
   return (
     <section className="rounded-3xl">
       {module.heading && (
-        <h2 className="px-4 text-2xl md:text-3xl font-conthrax text-white bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide leading-tight">
+        <h2 className="text-2xl md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold leading-snug">
           {module.heading}
         </h2>
       )}
 
       {module.desc && (
-        <p className="my-14 text-base md:text-lg text-[#B3C1BD] font-poppins leading-relaxed text-center">
+        <p className="my-6 text-base md:text-lg text-[#4B5551] font-poppins leading-relaxed">
           {module.desc}
         </p>
       )}
@@ -237,13 +238,13 @@ const FunctionsModule = ({ module }) => {
                       alt="Step icon"
                       className="h-12 w-12 object-contain"
                     />
-                    <h3 className="text-2xl font-poppins font-semibold text-[#8AD5B7]">
+                    <h3 className="text-2xl font-poppins font-semibold text-[#2F5A29]">
                       {step.title}
                     </h3>
                   </div>
 
                   {step.description && (
-                    <p className="mt-4 text-base text-[#B3C1BD] font-poppins leading-relaxed">
+                    <p className="mt-4 text-base text-[#4B5551] font-poppins leading-relaxed">
                       {step.description}
                     </p>
                   )}
@@ -252,7 +253,7 @@ const FunctionsModule = ({ module }) => {
 
                   {/* Check if grid_img exists and display it with full width */}
                   {step.grid_img && (
-                    <div className="w-full p-10 rounded-3xl bg-[#1E2322]">
+                    <div className="w-full p-10 rounded-3xl bg-white">
                       <img
                         src={step.grid_img}
                         alt="Grid image"
@@ -266,7 +267,7 @@ const FunctionsModule = ({ module }) => {
 
 
                   {step.footer && (
-                    <p className="text-sm md:text-base font-poppins text-[#B3C1BD] leading-relaxed">
+                    <p className="text-sm md:text-base font-poppins text-[#4B5551] leading-relaxed">
                       {step.footer}
                     </p>
                   )}
@@ -299,7 +300,7 @@ const FunctionsModule = ({ module }) => {
                 </div>
               </div>
               {index < normalizedSteps.length - 1 && (
-                <div className="h-[2px] w-full bg-[#0C0C0C] rounded-full opacity-25" />
+                <div className="h-[2px] w-full bg-white rounded-full opacity-25" />
               )}
             </div>
           );
@@ -318,13 +319,13 @@ const ReceiveAlertsModule = ({ module }) => {
     <section className="rounded-3xl">
       <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-center lg:items-start">
         <div className="w-full lg:w-1/2">
-          <h2 className="text-2xl md:text-3xl font-conthrax text-white bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide leading-tight">
+          <h2 className="text-2xl md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold leading-snug">
             {module.heading}
           </h2>
           {module.paragraphs?.map((paragraph, index) => (
             <p
               key={index}
-              className="my-16 text-base text-[#DCE2E2]/90 font-poppins leading-relaxed"
+              className="my-6 text-base text-[#1F2624] font-poppins leading-relaxed"
             >
               {paragraph}
             </p>
@@ -356,22 +357,22 @@ const ViewAlertsModule = ({ module }) => {
           />
         </div>
         <div className="w-full lg:w-1/2">
-          <h2 className="text-2xl md:text-3xl font-conthrax text-white bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide leading-tight">
+          <h2 className="text-2xl md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold leading-snug">
             {module.heading}
           </h2>
           {module.paragraphs?.map((paragraph, index) => (
             <p
               key={index}
-              className="mt-6 text-base text-[#DCE2E2]/90 font-poppins leading-relaxed"
+              className="mt-6 text-base text-[#1F2624] font-poppins leading-relaxed"
             >
               {paragraph}
             </p>
           ))}
 
-          <p className="mt-4 text-base font-poppins font-semibold leading-relaxed text-[#8AD5B7]">{module.items_title}</p>
-          <p className="py-2 text-base font-poppins leading-tight text-[#B3C1BD]">{module.items_desc}</p>
+          <p className="mt-4 text-base font-poppins font-semibold leading-relaxed text-[#2F5A29]">{module.items_title}</p>
+          <p className="py-2 text-base font-poppins leading-tight text-[#4B5551]">{module.items_desc}</p>
           {module.items && module.items.length > 0 && (
-            <ul className="list-disc ml-4 text-base font-poppins leading-tight text-[#B3C1BD]">
+            <ul className="list-disc ml-4 text-base font-poppins leading-tight text-[#4B5551]">
               {module.items.map((item, index) => (
                 <li key={index}>{item.text}</li>
               ))}
@@ -389,17 +390,17 @@ const AdvantageModule = ({ module }) => {
 
   return (
     <section className="rounded-3xl">
-      <div className="flex flex-col text-[#C5D3CD]">
-        <h3 className="text-2xl mb-[50px] md:text-3xl font-conthrax bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide">
+      <div className="flex flex-col text-[#4B5551]">
+        <h3 className="text-2xl mb-6 md:text-3xl font-poppins tracking-tight bg-white p-4 rounded-[15px] tracking-wide">
           {module.heading}
         </h3>
         <div className="flex flex-col lg:flex-row gap-4 justify-center items-center">
           <div className="w-full">
-            <p className="text-base mb-8 font-poppins text-center leading-tight text-[#B3C1BD]">{module.description}</p>
+            <p className="text-base mb-8 font-poppins leading-tight text-[#4B5551]">{module.description}</p>
 
 
-            <div className="w-full bg-[#252B2A] px-16 py-10 rounded-[15px]">
-              <h3 className="text-base mb-4 font-poppins font-semibold text-[#8AD5B7]">
+            <div className="w-full border border-[#E2E7E5] bg-white p-6 md:px-10 md:py-8 rounded-[15px]">
+              <h3 className="text-base mb-4 font-poppins font-semibold text-[#2F5A29]">
                 {module.title}
               </h3>
               <ul className="list-decimal ml-4 text-base font-poppins leading-relaxed">
@@ -409,12 +410,12 @@ const AdvantageModule = ({ module }) => {
                   const subpoints = Array.isArray(itemData.subpoints) ? itemData.subpoints : [];
 
                   return (
-                    <li key={index} className="text-base text-[#B3C1BD] marker:text-[#8AD5B7] marker:font-semibold font-poppins leading-relaxed">
+                    <li key={index} className="text-base text-[#4B5551] marker:text-[#2F5A29] marker:font-semibold font-poppins leading-relaxed">
                       {formatTextWithBoldLabel(itemText)}
                       {subpoints.length > 0 && (
-                        <ul className="ml-4 list-disc list-inside marker:text-[#8AD5B7] text-sm md:text-base">
+                        <ul className="ml-4 list-disc list-inside marker:text-[#2F5A29] text-sm md:text-base">
                           {subpoints.map((subpoint, subIndex) => (
-                            <li key={subIndex} className="text-[#B3C1BD] font-poppins leading-relaxed">
+                            <li key={subIndex} className="text-[#4B5551] font-poppins leading-relaxed">
                               {subpoint}
                             </li>
                           ))}
@@ -451,12 +452,12 @@ const BestPracticesModule = ({ module }) => {
 
   return (
     <section className="rounded-3xl">
-      <div className="flex flex-col text-[#C5D3CD]">
-        <h3 className="text-2xl md:text-3xl mb-10 font-conthrax bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide">
+      <div className="flex flex-col text-[#4B5551]">
+        <h3 className="text-2xl md:text-3xl mb-10 font-poppins tracking-tight bg-white p-4 rounded-[15px] tracking-wide">
           {module.heading}
         </h3>
         {module.paragraphs && Array.isArray(module.paragraphs) && module.paragraphs.length > 0 && (
-          <ul className="mx-16 list-disc list-inside marker:text-[#8AD5B7] text-base text-[#C5D3CD]/90 font-poppins leading-tight">
+          <ul className="list-disc list-inside marker:text-[#2F5A29] text-base text-[#4B5551] font-poppins leading-tight">
             {module.paragraphs.map((paragraph, index) => (
               <li key={index} className="mb-2">
                 {formatTextWithBoldLabel(paragraph)}
@@ -464,7 +465,7 @@ const BestPracticesModule = ({ module }) => {
             ))}
           </ul>
         )}
-        <p className="mx-16 mt-8 text-base font-poppins leading-tight text-[#C5D3CD]">{module.description}</p>
+        <p className="mt-8 text-base font-poppins leading-tight text-[#4B5551]">{module.description}</p>
       </div>
     </section>
   );
@@ -476,14 +477,14 @@ const ConclusionModule = ({ module }) => {
 
   return (
     <section className="rounded-3xl">
-      <div className="flex flex-col text-[#C5D3CD]">
-        <h3 className="text-2xl mb-[50px] md:text-3xl font-conthrax bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide">
+      <div className="flex flex-col text-[#4B5551]">
+        <h3 className="text-2xl mb-6 md:text-3xl font-poppins tracking-tight bg-white p-4 rounded-[15px] tracking-wide">
           {module.heading}
         </h3>
         {module.paragraphs?.map((paragraph, index) => (
           <p
             key={index}
-            className="mx-16 mt-2 text-base text-[#DCE2E2]/90 font-poppins leading-relaxed"
+            className="mt-2 text-base text-[#1F2624] font-poppins leading-relaxed"
           >
             {paragraph}
           </p>
@@ -512,33 +513,8 @@ const FifthGuide = ({ post, tableOfContents, scrollToHeading }) => {
   return (
     <>
       {/* Header Section */}
-      <div className="mb-16 text-center relative flex items-center justify-center rounded-xl overflow-hidden -mx-6 md:-mx-12 lg:-mx-24 py-16">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url('/PBS Assets/homepage/herosection/hero-bg.png')`
-          }}
-        />
-        <div className="absolute inset-0" />
-        <div className="relative z-10 px-6 py-12">
-          <div className="pt-8 mb-6">
-            <a
-              href="/alert-system-guide"
-              className="text-[#8AD5B7] hover:text-[#8AD5B7]/80 flex items-center gap-2 font-poppins transition-all justify-center"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              Back to Alert System Guides
-            </a>
-          </div>
-          <div>
-            <p className="text-2xl font-poppins font-semibold text-[#8AD5B7]">Guide # 5</p>
-          </div>
-          <div className="my-4">
-            <h1 className="uppercase text-4xl md:text-5xl lg:text-4xl lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] font-bold text-[#DCE2E2] font-conthrax w-full leading-tight">
-              {post.title}
-            </h1>
-          </div>
-        </div>
+      <div className="-mx-6 mb-12 md:-mx-12 lg:-mx-24">
+        <PageHero compact actions={false} eyebrow="Guide 5" title={post.title} back={{ href: "/alert-system-guide", label: "All portal guides" }} />
       </div>
 
       {/* Content Section */}
@@ -559,7 +535,7 @@ const FifthGuide = ({ post, tableOfContents, scrollToHeading }) => {
                 </div>
               ) : (
                 <div
-                  className="wordpress-content w-full text-[#DCE2E2] leading-relaxed"
+                  className="wordpress-content w-full text-[#1F2624] leading-relaxed"
                   dangerouslySetInnerHTML={{ __html: post.content }}
                 />
               )}

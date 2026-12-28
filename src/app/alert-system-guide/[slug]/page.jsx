@@ -1,4 +1,5 @@
 "use client"; // Marks this as a client-side component in Next.js
+import RelatedPosts from "@/app/blog/[slug]/RelatedPosts";
 
 /**
  * @file Alert System Guide Post Page Component
@@ -84,7 +85,7 @@ const ShareButton = ({ post }) => {
         type="button"
         onClick={handleButtonClick}
         onMouseDown={handleMouseDown}
-        className="flex items-center gap-2 text-[#89A096] hover:text-[#8AD5B7] transition-colors font-poppins text-sm md:text-base"
+        className="flex items-center gap-2 text-[#4B5551] hover:text-[#8AD5B7] transition-colors font-poppins text-sm md:text-base"
       >
         <Share2 className="w-3 h-3 md:w-4 md:h-4" />
         Share
@@ -540,11 +541,11 @@ const AlertSystemGuidePostPage = () => {
   // Show loading state
   if (loading) {
     return (
-      <section className="bg-[#37403D] text-[#DCE2E2] py-16 px-6 md:px-12 lg:px-24">
+      <section className="bg-[#F4F6F5] text-[#1F2624] py-16 px-6 md:px-12 lg:px-24">
         <div className="container mx-auto max-w-4xl px-6 py-24 sm:w-[90%] md:pr-32 lg:px-6 lg:w-[80%] lg:py-12">
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8AD5B7] mx-auto"></div>
-            <p className="text-[#89A096] mt-4">Loading guide...</p>
+            <p className="text-[#4B5551] mt-4">Loading guide...</p>
           </div>
         </div>
       </section>
@@ -554,10 +555,10 @@ const AlertSystemGuidePostPage = () => {
   // Show error state
   if (error) {
     return (
-      <section className="bg-[#37403D] text-[#DCE2E2] py-16 px-6 md:px-12 lg:px-24">
+      <section className="bg-[#F4F6F5] text-[#1F2624] py-16 px-6 md:px-12 lg:px-24">
         <div className="container mx-auto max-w-4xl px-6 py-24 sm:w-[90%] md:pr-32 lg:px-6 lg:w-[80%] lg:py-12">
           <div className="text-center py-12">
-            <p className="text-red-400 mb-4">{error}</p>
+            <p className="text-[#B42318] mb-4">{error}</p>
             <button 
               onClick={() => window.location.reload()} 
               className="bg-[#8AD5B7] text-[#1E2322] px-4 py-2 rounded-lg hover:bg-[#8AD5B7]/80 transition"
@@ -614,128 +615,12 @@ const AlertSystemGuidePostPage = () => {
   };
 
   return (
-    <section className="bg-[#2B3331] text-[#DCE2E2] px-6 md:px-12 lg:px-24">
-      {renderLayout()}
+    <main className="bg-[#F4F6F5] font-poppins text-[#1F2624]"><div className="overflow-x-clip px-6 pb-16 md:px-12 lg:px-24">
+      {renderLayout()}</div>
+      <RelatedPosts relatedPosts={relatedPosts} base="/alert-system-guide" title="More portal guides" all="All guides" />
       
-      {/* More Blogs Related To This Section - Common for all layouts */}
-       <div className="bg-[#1E2322] py-16 px-6 md:px-12 lg:px-24 -mx-6 md:-mx-12 lg:-mx-24">
-         <div className="w-full">
-           <div className="max-w-7xl mx-auto">
-             <div className="text-left mb-12">
-               <h2 className="text-3xl md:text-4xl font-bold text-[#DCE2E2] font-conthrax mb-4">
-                 More Blogs Related To This
-               </h2>
-               <p className="text-[#89A096] font-poppins">
-                 Discover more insights and articles from our comprehensive collection of property management and compliance resources
-               </p>
-             </div>
-             
-             {relatedLoading ? (
-               <div className="col-span-full text-center py-12">
-                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8AD5B7] mx-auto"></div>
-                 <p className="text-[#89A096] mt-4">Loading related blogs...</p>
-               </div>
-             ) : relatedPosts.length > 0 ? (
-               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
-                 {relatedPosts.map((relatedPost) => (
-                   <a
-                     key={relatedPost.id}
-                     href={relatedPost.slug ? `/alert-system-guide/${relatedPost.slug}` : '#'}
-                     onClick={(e) => {
-                       // Prevent navigation if clicking on Share button or its dropdown
-                       const target = e.target;
-                       const shareButton = target.closest('.share-button-container');
-                       if (shareButton) {
-                         e.preventDefault();
-                         e.stopPropagation();
-                       }
-                     }}
-                     className="group relative bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 rounded-2xl overflow-hidden transition-all duration-500 hover:border-[#8AD5B7]/40 hover:shadow-2xl hover:shadow-[#8AD5B7]/10 hover:-translate-y-2 block cursor-pointer"
-                   >
-                     {/* Image Container with Overlay */}
-                     <div className="relative overflow-hidden">
-                       <CustomImage
-                         src={relatedPost.image}
-                         alt={relatedPost.title}
-                         width={100}
-                         height={100}
-                         className="w-full h-48 md:h-56 object-cover transition-transform duration-700 group-hover:scale-110"
-                       />
-                       {/* Gradient Overlay */}
-                       <div className="absolute inset-0 bg-gradient-to-t from-[#2E3734]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                       {/* Category Badge */}
-                       {/* <div className="absolute top-4 left-4">
-                         <span className="inline-block px-3 py-1.5 bg-[#8AD5B7] text-[#1E2322] text-xs font-bold font-conthrax rounded-full shadow-lg">
-                           {relatedPost.category}
-                         </span>
-                       </div> */}
-
-                       {/* Date Badge */}
-                       {/* <div className="absolute top-4 right-4">
-                         <div className="flex items-center gap-2 px-3 py-1.5 bg-[#2E3734]/90 backdrop-blur-sm border border-[#8AD5B7]/30 rounded-full">
-                           <CalendarDays className="w-3 h-3 text-[#8AD5B7]" />
-                           <span className="text-[#DCE2E2] text-xs font-poppins font-medium">
-                             {relatedPost.date}
-                           </span>
-                         </div>
-                       </div> */}
-                     </div>
-
-                     {/* Content Container */}
-                     <div className="p-6 md:p-8">
-                       {/* Title */}
-                       <h2 className="text-xl text-[#DCE2E2] mb-4 font-poppins font-bold leading-tight line-clamp-2 group-hover:text-[#8AD5B7] transition-colors duration-300">
-                         {relatedPost.title}
-                       </h2>
-
-                       {/* Excerpt */}
-                       <p className="text-[#89A096] mb-6 font-poppins text-sm md:text-base leading-relaxed line-clamp-3">
-                         {relatedPost.excerpt}
-                       </p>
-
-                       {/* Action Buttons */}
-                       <div className="flex items-center justify-between">
-                         {/* Read More Button */}
-                         <span
-                           className="group/btn flex items-center gap-3 text-[#8AD5B7] hover:text-[#DCE2E2] transition-all duration-300 font-poppins font-semibold cursor-pointer"
-                         >
-                           {/* Enhanced Circular Icon */}
-                           <div className="relative w-12 h-12 bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] rounded-full flex items-center justify-center shadow-lg shadow-[#8AD5B7]/25 transition-all duration-300 group-hover/btn:scale-110 group-hover/btn:shadow-xl group-hover/btn:shadow-[#8AD5B7]/40">
-                             <ArrowRight className="w-5 h-5 text-[#1E2322] transform -rotate-45 transition-transform duration-300 group-hover/btn:rotate-0" />
-                           </div>
-                           <span className="font-semibold tracking-wide">Read Article</span>
-                         </span>
-
-                         {/* Share Button */}
-                         <ShareButton post={relatedPost} />
-                       </div>
-                     </div>
-                   </a>
-                 ))}
-               </div>
-             ) : (
-               <div className="text-center py-12">
-                 <p className="text-[#89A096] font-poppins">
-                   No related blogs found.
-                 </p>
-               </div>
-             )}
-             
-             {/* View More Button */}
-             <div className="text-center mt-12">
-               <a
-                 href="/alert-system-guide"
-                 className="inline-flex items-center gap-3 bg-[#8AD5B7] text-[#1E2322] px-8 py-4 rounded-full font-poppins font-semibold text-lg hover:bg-[#8AD5B7]/80 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
-               >
-                 <span>View More</span>
-                 <ArrowRight className="w-5 h-5 transform rotate-180" />
-               </a>
-             </div>
-           </div>
-         </div>
-       </div>
-    </section>
+      
+    </main>
     );
   };
 

@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }) {
   };
 
   return (
-    <section className="bg-[#37403D] text-[#DCE2E2] py-12 px-6 md:px-12 lg:px-24">
+    <main className="bg-[#F4F6F5] font-poppins text-[#1F2624]"><div className="px-5 py-10 lg:py-14">
       <div className="container mx-auto max-w-7xl">
         {/* Three Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -144,8 +144,9 @@ export default async function BlogPostPage({ params }) {
         </div>
       </div>
       
+      </div>
       {/* Related Blogs Section */}
       <RelatedPosts relatedPosts={relatedPosts} relatedLoading={false} />
-    </section>
+    </main>
   );
 }

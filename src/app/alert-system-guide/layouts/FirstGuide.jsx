@@ -1,4 +1,5 @@
 "use client";
+import { PageHero } from "@/components/site/kit";
 
 import CustomImage from "@/app/CustomImage";
 import { ArrowLeft, CalendarDays, Bookmark } from "lucide-react";
@@ -10,13 +11,13 @@ const IntroductionModule = ({ module }) => {
     <section className="rounded-3xl">
       <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-center lg:items-start">
         <div className="w-full lg:w-1/2">
-          <h2 className="text-2xl md:text-3xl font-conthrax text-white bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide leading-tight">
+          <h2 className="text-2xl md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold leading-snug">
             {module.heading}
           </h2>
           {module.paragraphs?.map((paragraph, index) => (
             <p
               key={index}
-              className="mt-6 text-base text-[#DCE2E2]/90 font-poppins leading-relaxed"
+              className="mt-6 text-base text-[#1F2624] font-poppins leading-relaxed"
             >
               {paragraph}
             </p>
@@ -40,13 +41,13 @@ const PrerequisitesModule = ({ module }) => {
   return (
     <section className="rounded-3xl">
       <div className="flex flex-col">
-        <h3 className="text-2xl mb-[50px] md:text-3xl font-conthrax text-[#DCE2E2] bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide">
+        <h3 className="text-2xl mb-6 md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold">
           {module.heading}
         </h3>
-        <p className="text-[#8AD5B7] mb-4 font-bold text-center text-base font-poppins">Before initiating the registration process, please ensure you have the following:</p>
-        <ul className="mb-[50px] ">
+        <p className="text-[#2F5A29] mb-4 font-bold text-base font-poppins">Before initiating the registration process, please ensure you have the following:</p>
+        <ul className="mb-6 ">
           {module.paragraphs?.map((paragraph, index) => (
-            <li key={index} className="text-base text-center text-[#B3C1BD] font-poppins leading-relaxed">
+            <li key={index} className="text-base text-[#4B5551] font-poppins leading-relaxed">
               {paragraph}
             </li>
           ))}
@@ -62,25 +63,25 @@ const ServiceTiersModule = ({ module }) => {
   return (
     <section className="rounded-3xl">
       <div className="flex flex-col">
-        <h3 className="text-2xl mb-[50px] md:text-3xl font-conthrax text-[#DCE2E2] bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide">
+        <h3 className="text-2xl mb-6 md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold">
           {module.heading}
         </h3>
-        <p className="text-[#8AD5B7] mb-4 font-semibold text-center text-base font-poppins">
+        <p className="text-[#2F5A29] mb-4 font-semibold text-base font-poppins">
           {module.subheading}
         </p>
-        <p className="text-[#DCE2E2] mb-4 text-center text-base font-poppins">
+        <p className="text-[#1F2624] mb-4 text-base font-poppins">
           {module.paragraphs}
         </p>
 
         <div className="flex my-10 gap-8 flex-col lg:flex-row">
           <div className="w-full lg:w-1/2">
             <div className="bg-[#8AD5B7] rounded-3xl px-4 py-2 font-poppins w-fit text-black font-bold">Tier 1: Alert Service</div>
-            <p className="text-base mt-4 text-[#B3C1BD] font-poppins leading-relaxed">Our foundational Alert Service is provided free of charge for the first three (3) months. This tier delivers real-time notifications for your properties directly to the portal and via email, covering critical events from all relevant NYC agencies (DOB, HPD, FDNY, ECB, etc.).</p>
+            <p className="text-base mt-4 text-[#4B5551] font-poppins leading-relaxed">Our foundational Alert Service is provided free of charge for the first three (3) months. This tier delivers real-time notifications for your properties directly to the portal and via email, covering critical events from all relevant NYC agencies (DOB, HPD, FDNY, ECB, etc.).</p>
           </div>
           <div className="w-full lg:w-1/2">
             <div className="bg-[#8AD5B7] rounded-3xl px-4 py-2 font-poppins w-fit text-black font-bold">Tier 2: Full Membership</div>
-            <p className="text-base mt-4 text-[#B3C1BD] font-poppins leading-relaxed">Full Membership: The PBS Member Portal represents the next tier of service, enabling comprehensive access and proactive remediation. Membership is available at a rate of $9 per building per month following the initial trial period. Membership transforms alerts into actionable resolutions. The moment an alert is generated within your portal, the PBS remediation protocol is automatically initiated. This includes:</p>
-            <ul className="list-disc ml-4  text-base mt-4 text-[#B3C1BD] font-poppins leading-relaxed">
+            <p className="text-base mt-4 text-[#4B5551] font-poppins leading-relaxed">Full Membership: The PBS Member Portal represents the next tier of service, enabling comprehensive access and proactive remediation. Membership is available at a rate of $9 per building per month following the initial trial period. Membership transforms alerts into actionable resolutions. The moment an alert is generated within your portal, the PBS remediation protocol is automatically initiated. This includes:</p>
+            <ul className="list-disc ml-4  text-base mt-4 text-[#4B5551] font-poppins leading-relaxed">
               <li>The auto-generation of a comprehensive, step-by-step corrective checklist.</li>
               <li>The immediate assignment of a dedicated PBS team member to execute the required tasks.</li>
             </ul>
@@ -98,10 +99,10 @@ const ConclusionModule = ({ module }) => {
   return (
     <section className="rounded-3xl">
       <div className="flex flex-col">
-        <h3 className="text-2xl mb-[50px] md:text-3xl font-conthrax text-[#DCE2E2] bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide">
+        <h3 className="text-2xl mb-6 md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold">
           {module.heading}
         </h3>
-        <p className="text-[#C5D3CD] mb-4 text-center text-base font-poppins">
+        <p className="text-[#4B5551] mb-4 text-base font-poppins">
           {module.paragraphs}
         </p>
       </div>
@@ -138,7 +139,7 @@ const FeaturesModule = ({ module }) => {
     if (!Array.isArray(items) || items.length === 0) return null;
 
     return (
-      <ol className="my-4 mb-[50px] list-decimal list-inside marker:text-[#8AD5B7] marker:font-semibold">
+      <ol className="my-4 mb-6 list-decimal list-inside marker:text-[#2F5A29] marker:font-semibold">
         {items.map((rawItem, index) => {
           const itemData = typeof rawItem === "string" ? { text: rawItem } : rawItem || {};
           const itemText = itemData.text;
@@ -149,12 +150,12 @@ const FeaturesModule = ({ module }) => {
           }
 
           return (
-            <li key={index} className="text-base text-[#B3C1BD] font-poppins leading-relaxed">
+            <li key={index} className="text-base text-[#4B5551] font-poppins leading-relaxed">
               {itemText}
               {subpoints.length > 0 && (
-                <ul className="ml-6 list-disc marker:text-[#8AD5B7] text-sm md:text-base">
+                <ul className="ml-6 list-disc marker:text-[#2F5A29] text-sm md:text-base">
                   {subpoints.map((subpoint, subIndex) => (
-                    <li key={subIndex} className="text-[#B3C1BD] font-poppins leading-relaxed">
+                    <li key={subIndex} className="text-[#4B5551] font-poppins leading-relaxed">
                       {subpoint}
                     </li>
                   ))}
@@ -215,13 +216,13 @@ const FeaturesModule = ({ module }) => {
   return (
     <section className="rounded-3xl">
       {module.heading && (
-        <h2 className="text-2xl md:text-3xl font-conthrax text-white bg-[#1E2322] text-center p-4 rounded-[15px] uppercase tracking-wide leading-tight">
+        <h2 className="text-2xl md:text-3xl font-poppins tracking-tight text-[#1F2624] font-semibold leading-snug">
           {module.heading}
         </h2>
       )}
 
       {module.desc && (
-        <p className="my-14 text-base md:text-lg text-[#B3C1BD] font-poppins leading-relaxed text-center">
+        <p className="my-6 text-base md:text-lg text-[#4B5551] font-poppins leading-relaxed">
           {module.desc}
         </p>
       )}
@@ -257,13 +258,13 @@ const FeaturesModule = ({ module }) => {
                       alt="Step icon"
                       className="h-12 w-12 object-contain"
                     />
-                    <h3 className="text-2xl font-poppins font-semibold text-[#8AD5B7]">
+                    <h3 className="text-2xl font-poppins font-semibold text-[#2F5A29]">
                       {step.title}
                     </h3>
                   </div>
 
                   {step.description && (
-                    <p className="mt-4 text-base text-[#B3C1BD] font-poppins leading-relaxed">
+                    <p className="mt-4 text-base text-[#4B5551] font-poppins leading-relaxed">
                       {step.description}
                     </p>
                   )}
@@ -271,7 +272,7 @@ const FeaturesModule = ({ module }) => {
                   {renderStepItems(step.items)}
 
                   {step.footer && (
-                    <p className="text-sm md:text-base font-poppins text-[#B3C1BD] leading-relaxed">
+                    <p className="text-sm md:text-base font-poppins text-[#4B5551] leading-relaxed">
                       {step.footer}
                     </p>
                   )}
@@ -292,7 +293,7 @@ const FeaturesModule = ({ module }) => {
                 </div>
               </div>
               {index < normalizedSteps.length - 1 && (
-                <div className="h-[2px] w-full bg-[#0C0C0C] rounded-full opacity-25" />
+                <div className="h-[2px] w-full bg-white rounded-full opacity-25" />
               )}
             </div>
           );
@@ -309,43 +310,8 @@ const FirstGuide = ({ post, tableOfContents, scrollToHeading, newsletterEmail, s
   return (
     <>
       {/* Article Header */}
-      <div className="mb-16 text-center relative flex items-center justify-center rounded-xl overflow-hidden -mx-6 md:-mx-12 lg:-mx-24 py-16">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url('/PBS Assets/homepage/herosection/hero-bg.png')`
-          }}
-        />
-        <div className="absolute inset-0" />
-        <div className="relative z-10 px-6 py-12">
-          <div className="pt-8 mb-6">
-            <a
-              href="/alert-system-guide"
-              className="text-[#8AD5B7] hover:text-[#8AD5B7]/80 flex items-center gap-2 font-poppins transition-all justify-center"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              Back to Alert System Guides
-            </a>
-          </div>
-          <div>
-            <p className="text-2xl font-poppins font-semibold text-[#8AD5B7]">Guide # 1</p>
-          </div>
-          <div className="my-4">
-            <h1 className="uppercase text-4xl md:text-5xl lg:text-4xl lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] font-bold text-[#DCE2E2] font-conthrax w-full leading-tight">
-              {post.title}
-            </h1>
-          </div>
-          <div className="flex flex-col md:flex-row gap-6 items-center justify-center text-[#89A096] font-poppins">
-            {/* <div className="flex items-center gap-3">
-              <CalendarDays className="w-5 h-5" />
-              <span>{post.date}</span>
-            </div> */}
-            {/* <div className="flex items-center gap-3">
-              <Bookmark className="w-5 h-5" />
-              <span>{post.category}</span>
-            </div> */}
-          </div>
-        </div>
+      <div className="-mx-6 mb-12 md:-mx-12 lg:-mx-24">
+        <PageHero compact actions={false} eyebrow="Guide 1" title={post.title} back={{ href: "/alert-system-guide", label: "All portal guides" }} />
       </div>
 
       <div className="container mx-auto lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px]">

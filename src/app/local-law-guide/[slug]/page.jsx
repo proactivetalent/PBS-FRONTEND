@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/site/kit";
 /**
  * @file Local Law Guide Post Page Component (Server-Side Rendered)
  * @description Server-side rendered page for local law guide posts with SEO-friendly HTML
@@ -106,51 +107,10 @@ export default async function LocalLawGuidePostPage({ params }) {
   }
 
   return (
-    <section className="bg-[#37403D] text-[#DCE2E2] py-2 px-6 md:px-12 lg:px-24">
+    <main className="bg-[#F4F6F5] font-poppins text-[#1F2624]"><div className="overflow-x-clip px-6 pb-14 pt-2 md:px-12 lg:px-24">
       {/* Article Header - Full Width Hero Section Above Three Columns */}
-      <div className="mb-16 text-center relative flex items-center justify-center rounded-xl overflow-hidden -mx-6 md:-mx-12 lg:-mx-24 mt-8 py-16">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url('/pics/local-law-hero.png')`
-          }}
-        />
-        
-        {/* Dark Overlay for Text Readability */}
-        <div className="absolute inset-0 bg-black/50" />
-        
-        {/* Content */}
-        <div className="relative z-10 px-6 py-12">
-          {/* Back to Local Law Guide Button */}
-          <div className="pt-8 mb-6">
-            <Link
-              href="/local-law-guide"
-              className="text-[#8AD5B7] hover:text-[#8AD5B7]/80 flex items-center gap-2 font-poppins transition-all justify-center"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              Back to Local Law Guide
-            </Link>
-          </div>
-
-          {/* Compliance Defined Button */}
-          <div className="flex justify-center font-conthrax text-2xl bg-[#8AD5B7] text-[#1E2322] px-4 py-2 rounded-lg w-fit mx-auto">
-            Compliance Defined
-          </div>
-          
-          {/* Main Heading - Full width with top padding */}
-          <div className="pt-4 mb-8">
-            <h1 className="text-4xl md:text-3xl lg:text-3xl max-w-7xl mx-auto font-bold text-[#DCE2E2] font-conthrax w-full leading-tight">
-              {decodeHtmlEntities(post.title)}
-            </h1>
-          </div>
-          <div className="flex flex-col md:flex-row gap-6 items-center justify-center text-[#89A096] font-poppins">
-            <div className="flex items-center gap-3">
-              <Bookmark className="w-5 h-5" />
-              <span>{post.category}</span>
-            </div>
-          </div>
-        </div>
+      <div className="-mx-6 -mt-2 mb-12 md:-mx-12 lg:-mx-24">
+        <PageHero compact actions={false} eyebrow={post.category} title={decodeHtmlEntities(post.title)} back={{ href: "/local-law-guide", label: "All local law guides" }} />
       </div>
 
       <div className="container mx-auto max-w-7xl">
@@ -183,8 +143,9 @@ export default async function LocalLawGuidePostPage({ params }) {
         </div>
       </div>
       
+      </div>
       {/* Related Guides Section - Full Screen Width */}
       <RelatedPosts relatedPosts={relatedPosts} relatedLoading={false} />
-    </section>
+    </main>
   );
 }
