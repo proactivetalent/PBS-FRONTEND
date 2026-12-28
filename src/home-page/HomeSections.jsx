@@ -64,7 +64,7 @@ const STEPS = [
   ],
   [
     "We watch every day",
-    "One summary email each morning, plus an alert for urgent items like stop-work orders, vacate orders and hearings in the next week.",
+    "New violations, complaints and hearings for your buildings are gathered in one portal, so you can see what needs attention first.",
   ],
   [
     "We help you fix it",
@@ -158,9 +158,9 @@ function Hero() {
           <figcaption className="mb-4 flex items-start justify-between gap-4">
             <span>
               <span className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#3F6F38]">
-                PBS Alerts · 7:00 AM
+                PBS Member Portal
               </span>
-              <span className="mt-1 block text-lg font-semibold sm:text-xl">Your morning summary</span>
+              <span className="mt-1 block text-lg font-semibold sm:text-xl">Your buildings at a glance</span>
             </span>
             <span className="rounded-full bg-[#EEF1F0] px-2.5 py-1 text-xs text-[#56605B]">Sample</span>
           </figcaption>
@@ -217,7 +217,7 @@ function HowItWorks() {
   return (
     <section id="how-it-works" className={`${wrap} py-14 lg:py-20`}>
       <div className="mb-9 max-w-[46rem]">
-        <p className={`${eyebrow} mb-3 text-[#3F6F38]`}>How the PBS Alert System works</p>
+        <p className={`${eyebrow} mb-3 text-[#3F6F38]`}>How PBS works</p>
         <h2 className={h2}>Three steps from first look to fixed.</h2>
       </div>
       <ol className="grid gap-5 md:grid-cols-3">
@@ -315,8 +315,8 @@ function Closing() {
             Let us handle the hassle. Start your project right.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#D3DCD9] sm:text-lg">
-            Sign up for alerts on your buildings, or talk to our team about an
-            inspection, a filing or a whole portfolio.
+            Add your buildings to the portal for free, or talk to our team about
+            an inspection, a filing or a whole portfolio.
           </p>
         </div>
         <div className="flex w-full flex-col gap-3 lg:w-[340px]">
