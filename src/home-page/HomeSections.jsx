@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { API_URL } from "@/config";
+import HeroVideo from "./HeroVideo";
 
 /**
  * Homepage body (hero to closing call to action).
@@ -135,14 +136,21 @@ function Hero() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[#1B2120]/80 lg:bg-transparent lg:bg-[linear-gradient(90deg,#1B2120_38%,rgba(27,33,32,.62)_60%,rgba(27,33,32,.12)_100%)]"
       />
-      <div className={`${wrap} grid items-center gap-12 py-14 lg:grid-cols-[1.12fr_1fr] lg:gap-14 lg:py-24`}>
-        <div className="flex flex-col items-start gap-6">
+      <div className={`${wrap} grid gap-x-12 gap-y-7 py-12 lg:grid-cols-[1fr_1.2fr] lg:py-24`}>
+        <div className="flex flex-col items-start gap-6 lg:self-end">
           <p className={`${eyebrow} rounded-full border border-[#8AD5B7]/40 px-3 py-1.5 text-[#8AD5B7]`}>
             NYC property compliance
           </p>
-          <h1 className="text-[38px] font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl xl:text-[60px]">
+          <h1 className="text-[38px] font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-[44px] xl:text-[52px]">
             Know about every violation before it costs you.
           </h1>
+        </div>
+
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <HeroVideo />
+        </div>
+
+        <div className="flex flex-col items-start gap-6">
           <p className="max-w-[36rem] text-base leading-relaxed text-[#D3DCD9] sm:text-lg">
             PBS watches 45+ NYC agency datasets, from DOB and HPD to ECB and FDNY, for
             your buildings, then our team inspects, expedites and represents you until
@@ -153,31 +161,6 @@ function Hero() {
             <a href={PHONE_HREF} className={ghostBtn}>Call {PHONE}</a>
           </div>
         </div>
-
-        <figure className="rounded-2xl bg-white p-5 text-[#1F2624] shadow-2xl shadow-black/40 sm:p-6">
-          <figcaption className="mb-4 flex items-start justify-between gap-4">
-            <span>
-              <span className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#3F6F38]">
-                PBS Member Portal
-              </span>
-              <span className="mt-1 block text-lg font-semibold sm:text-xl">Your buildings at a glance</span>
-            </span>
-            <span className="rounded-full bg-[#EEF1F0] px-2.5 py-1 text-xs text-[#56605B]">Sample</span>
-          </figcaption>
-          <ul className="flex flex-col gap-2.5">
-            {SAMPLE.map((s) => (
-              <li key={s.title} className={`flex flex-col gap-1.5 rounded-xl p-3 sm:flex-row sm:items-start sm:gap-3 ${s.row}`}>
-                <span className={`self-start rounded-md bg-white px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide sm:w-[76px] sm:shrink-0 sm:text-center ${s.chip}`}>
-                  {s.tag}
-                </span>
-                <span>
-                  <span className="block text-[15px] font-semibold">{s.title}</span>
-                  <span className="block text-[13px] text-[#4B5551]">{s.detail}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </figure>
       </div>
     </section>
   );
@@ -213,12 +196,44 @@ function Stats() {
   );
 }
 
+function SampleCard() {
+  return (
+      <figure className="rounded-2xl bg-white p-5 text-[#1F2624] border border-[#E2E7E5] sm:p-6">
+        <figcaption className="mb-4 flex items-start justify-between gap-4">
+          <span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.06em] text-[#3F6F38]">
+              PBS Member Portal
+            </span>
+            <span className="mt-1 block text-lg font-semibold sm:text-xl">Your buildings at a glance</span>
+          </span>
+          <span className="rounded-full bg-[#EEF1F0] px-2.5 py-1 text-xs text-[#56605B]">Sample</span>
+        </figcaption>
+        <ul className="flex flex-col gap-2.5">
+          {SAMPLE.map((s) => (
+            <li key={s.title} className={`flex flex-col gap-1.5 rounded-xl p-3 sm:flex-row sm:items-start sm:gap-3 ${s.row}`}>
+              <span className={`self-start rounded-md bg-white px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide sm:w-[76px] sm:shrink-0 sm:text-center ${s.chip}`}>
+                {s.tag}
+              </span>
+              <span>
+                <span className="block text-[15px] font-semibold">{s.title}</span>
+                <span className="block text-[13px] text-[#4B5551]">{s.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </figure>
+  );
+}
+
 function HowItWorks() {
   return (
     <section id="how-it-works" className={`${wrap} py-14 lg:py-20`}>
-      <div className="mb-9 max-w-[46rem]">
-        <p className={`${eyebrow} mb-3 text-[#3F6F38]`}>How PBS works</p>
-        <h2 className={h2}>Three steps from first look to fixed.</h2>
+      <div className="mb-10 grid items-center gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+        <div>
+          <p className={`${eyebrow} mb-3 text-[#3F6F38]`}>How PBS works</p>
+          <h2 className={h2}>Three steps from first look to fixed.</h2>
+        </div>
+        <SampleCard />
       </div>
       <ol className="grid gap-5 md:grid-cols-3">
         {STEPS.map(([title, text], i) => (
