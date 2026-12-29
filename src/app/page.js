@@ -1,4 +1,5 @@
 import HomeSections from "@/home-page/HomeSections";
+import { FILM } from "@/home-page/film";
 
 const PAGE_URL = "https://pbs.nyc";
 
@@ -28,6 +29,18 @@ export const metadata = {
 const homepageSchema = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "VideoObject",
+      "@id": "https://pbs.nyc/#video",
+      name: FILM.title,
+      description:
+        "How Proactive Building Solutions helps New York City owners see violations, hearings and inspection deadlines early, and get them fixed.",
+      thumbnailUrl: `${PAGE_URL}${FILM.thumbnail}`,
+      uploadDate: "2026-12-29T02:30:00-05:00",
+      duration: "PT3M45S",
+      contentUrl: FILM.full,
+      publisher: { "@id": "https://pbs.nyc/#organization" },
+    },
     {
       "@type": "Organization",
       "@id": "https://pbs.nyc/#organization",
