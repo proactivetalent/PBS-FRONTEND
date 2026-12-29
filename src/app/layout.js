@@ -6,7 +6,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 export const metadata = {
   title: "PBS NYC | Proactive Property Compliance & Alert System for NYC Buildings",
   description:
-    "NYC property compliance from a liability into an asset. PBS offers monitoring, certified inspections, expediting, and owner rep services to protect your invstment along with PBS Alert System delivering real-time alerts from 45+ NYC agencies",
+    "NYC property compliance from a liability into an asset. PBS offers monitoring, certified inspections, expediting, and owner rep services to protect your investment, plus a member portal that tracks 45+ NYC agency datasets",
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
@@ -14,14 +14,14 @@ export const metadata = {
   openGraph: {
     title: "PBS NYC | Proactive Property Compliance & Alert System for NYC Buildings",
     description:
-      "NYC property compliance from a liability into an asset. PBS offers monitoring, certified inspections, expediting, and owner rep services to protect your invstment along with PBS Alert System delivering real-time alerts from 45+ NYC agencies",
+      "NYC property compliance from a liability into an asset. PBS offers monitoring, certified inspections, expediting, and owner rep services to protect your investment, plus a member portal that tracks 45+ NYC agency datasets",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "PBS NYC | Proactive Property Compliance & Alert System for NYC Buildings",
     description:
-      "NYC property compliance from a liability into an asset. PBS offers monitoring, certified inspections, expediting, and owner rep services to protect your invstment along with PBS Alert System delivering real-time alerts from 45+ NYC agencies",
+      "NYC property compliance from a liability into an asset. PBS offers monitoring, certified inspections, expediting, and owner rep services to protect your investment, plus a member portal that tracks 45+ NYC agency datasets",
   },
 };
 

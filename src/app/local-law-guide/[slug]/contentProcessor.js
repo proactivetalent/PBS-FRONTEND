@@ -2,6 +2,9 @@
  * Server-side content processing utilities
  */
 
+// Any text inside one heading, never past its end
+const IN = '(?:(?!</?h[1-6]).)*?';
+
 /**
  * Process HTML content to apply special styling to specific headings
  */
@@ -41,7 +44,7 @@ export function processContentWithSpecialHeadings(htmlContent) {
         found = true;
       } else {
         // Approach 3: Search for partial matches (in case there are HTML entities or extra formatting)
-        const partialRegex = new RegExp(`<h([1-6])[^>]*>.*?${heading.split(' ').map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*?')}.*?</h\\1>`, 'gi');
+        const partialRegex = new RegExp(`<h([1-6])[^>]*>${IN}${heading.split(' ').map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(IN)}${IN}</h\\1>`, 'gi');
         match = partialRegex.exec(processedContent);
         
         if (match) {
@@ -90,25 +93,24 @@ export function processContentWithSpecialHeadings(htmlContent) {
     
     // Create the side-by-side container with content
     const sideBySideContainer = `
-      <div style="background-color: #1E2322; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid rgba(138, 213, 183, 0.2); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative;">
-          <div style="padding-right: 2rem;">
-            <h${firstHeading.level} style="color: #8AD5B7; font-family: 'Conthrax', sans-serif; text-align:center; font-weight: bold; font-size: 1rem;">${firstHeading.heading}</h${firstHeading.level}>
-            <div style="color: #DCE2E2; font-family: 'Poppins', sans-serif; font-size: 0.75rem; line-height: 1.6;">
+      <div style="background-color: #FFFFFF; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid #E2E7E5;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem;">
+          <div style="min-width: 0;">
+            <h${firstHeading.level} style="color: #1F2624; margin-top: 0; font-weight: 600; font-size: 1.15rem;">${firstHeading.heading}</h${firstHeading.level}>
+            <div style="font-size: 0.95rem; line-height: 1.6;">
               <div style="margin-bottom: 1rem;">
                 ${firstContent}
               </div>
             </div>
           </div>
-          <div style="padding-left: 1rem;">
-            <h${secondHeading.level} style="color: #8AD5B7; font-family: 'Conthrax', sans-serif; text-align:center; font-weight: bold; font-size: 1rem;">${secondHeading.heading}</h${secondHeading.level}>
-            <div style="color: #DCE2E2; font-family: 'Poppins', sans-serif; font-size: 0.75rem; line-height: 1.6;">
+          <div style="min-width: 0;">
+            <h${secondHeading.level} style="color: #1F2624; margin-top: 0; font-weight: 600; font-size: 1.15rem;">${secondHeading.heading}</h${secondHeading.level}>
+            <div style="font-size: 0.95rem; line-height: 1.6;">
               <div style="margin-bottom: 1rem;">
                 ${secondContent}
               </div>
             </div>
           </div>
-          <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, transparent, rgba(138, 213, 183, 0.8), transparent); transform: translateX(-50%); z-index: 10;"></div>
         </div>
       </div>
     `;
@@ -147,7 +149,7 @@ export function processContentWithSpecialHeadings(htmlContent) {
       foundRemaining = true;
     } else {
       // Approach 3: Partial match
-      const partialRemainingRegex = new RegExp(`<h([1-6])[^>]*>.*?${remainingHeading.split(' ').map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*?')}.*?</h\\1>`, 'gi');
+      const partialRemainingRegex = new RegExp(`<h([1-6])[^>]*>${IN}${remainingHeading.split(' ').map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(IN)}${IN}</h\\1>`, 'gi');
       remainingMatch = partialRemainingRegex.exec(processedContent);
       
       if (remainingMatch) {
@@ -175,9 +177,9 @@ export function processContentWithSpecialHeadings(htmlContent) {
     
     // Create the special section wrapper with inline styles including content
     const specialSectionStart = `
-      <div style="background-color: #1E2322; border-radius: 0.75rem; padding: 1rem; text-align: center; border: 1px solid rgba(138, 213, 183, 0.2); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
-        <h${headingLevel} style="color: #8AD5B7; font-family: 'Conthrax', sans-serif; font-weight: bold; font-size: 1.5rem; margin-bottom: 1rem;">${remainingHeading}</h${headingLevel}>
-        <div style="color: #DCE2E2; font-family: 'Poppins', sans-serif;font-size: 0.75rem; text-align: center; line-height: 1.6;">
+      <div style="background-color: #FFFFFF; border-radius: 0.75rem; padding: 1.5rem; border: 1px solid #E2E7E5;">
+        <h${headingLevel} style="color: #1F2624; margin-top: 0; font-weight: bold; font-size: 1.3rem; margin-bottom: 0.75rem;">${remainingHeading}</h${headingLevel}>
+        <div style="font-size: 0.95rem; line-height: 1.6;">
           <div style="margin-bottom: 1rem;">
             ${contentAfterHeading}
           </div>
@@ -185,7 +187,7 @@ export function processContentWithSpecialHeadings(htmlContent) {
       </div>
     `;
     
-    const specialSectionEnd = '</div>';
+    const specialSectionEnd = '';
     
     // Replace the heading and its content with the special section start
     if (nextHeadingMatch) {

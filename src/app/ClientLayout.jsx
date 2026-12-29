@@ -3,8 +3,6 @@
 import CustomErrorBoundary from "@/components/ErrorBoundary";
 import Footer from "@/components/Footer";
 import Header from "@/components/navbar/Header";
-import PageLoader from "@/components/PageLoader";
-import SplashScreen from "@/components/SplashScreen";
 import { MenuProvider } from "@/context/MenuContext";
 import { Suspense } from "react";
 import { Toaster } from "react-hot-toast";
@@ -32,11 +30,10 @@ export default function ClientLayout({ children }) {
       <UserProvider>
         <MenuProvider>
           <CustomErrorBoundary>
-            <PageLoader />
 
             <div>
                <Header />
-              <Suspense fallback={<SplashScreen />}>{children}</Suspense>
+              <Suspense fallback={null}>{children}</Suspense>
               <Toaster position="top-right" />
                <Footer />
             </div>

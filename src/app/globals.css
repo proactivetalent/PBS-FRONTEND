@@ -44,8 +44,8 @@ body {
 
 /* WordPress Content Styling */
 .wordpress-content {
-  color: #89A096;
-  font-family: 'Poppins', sans-serif;
+  color: #33403B;
+  font-family: inherit;
   line-height: 1.8;
 }
 
@@ -55,32 +55,33 @@ body {
 .wordpress-content h4,
 .wordpress-content h5,
 .wordpress-content h6 {
-  color: #8AD5B7;
-  font-family: 'Conthrax', sans-serif;
+  color: #1F2624;
+  font-family: inherit;
+  letter-spacing: -0.01em;
   margin-top: 2rem;
   margin-bottom: 1rem;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .wordpress-content h1 {
-  font-size: 2.5rem;
-}
-
-.wordpress-content h2 {
   font-size: 2rem;
 }
 
+.wordpress-content h2 {
+  font-size: 1.625rem;
+}
+
 .wordpress-content h3 {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
 }
 
 .wordpress-content h4 {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
 }
 
 .wordpress-content p {
   margin-bottom: 1.5rem;
-  color: #89A096;
+  color: #33403B;
 }
 
 .wordpress-content ul,
@@ -100,7 +101,7 @@ body {
 
 .wordpress-content li {
   margin-bottom: 0.5rem;
-  color: #89A096;
+  color: #33403B;
   display: list-item;
 }
 
@@ -109,17 +110,17 @@ body {
   padding-left: 1rem;
   margin: 1.5rem 0;
   font-style: italic;
-  color: #DCE2E2;
+  color: #1F2624;
 }
 
 .wordpress-content a {
-  color: #8AD5B7;
+  color: #2F5A29;
   text-decoration: underline;
   transition: color 0.3s ease;
 }
 
 .wordpress-content a:hover {
-  color: #8AD5B7;
+  color: #1F2624;
   opacity: 0.8;
 }
 
@@ -138,27 +139,27 @@ body {
 
 .wordpress-content th,
 .wordpress-content td {
-  border: 1px solid #2E3734;
+  border: 1px solid #D5DDD9;
   padding: 0.75rem;
   text-align: left;
 }
 
 .wordpress-content th {
-  background-color: #2E3734;
-  color: #8AD5B7;
-  font-weight: bold;
+  background-color: #E9EFEC;
+  color: #1F2624;
+  font-weight: 600;
 }
 
 .wordpress-content code {
-  background-color: #2E3734;
+  background-color: #E9EFEC;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
   font-family: 'Courier New', monospace;
-  color: #DCE2E2;
+  color: #1F2624;
 }
 
 .wordpress-content pre {
-  background-color: #2E3734;
+  background-color: #E9EFEC;
   padding: 1rem;
   border-radius: 0.5rem;
   overflow-x: auto;

@@ -1,4 +1,6 @@
 "use client";
+import { PageHero } from "@/components/site/kit";
+import PostCard from "@/components/site/PostCard";
 
 import {
   Pagination,
@@ -78,7 +80,7 @@ const ShareButton = ({ post }) => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group flex items-center gap-2 text-[#89A096] hover:text-[#8AD5B7] transition-all duration-300 font-poppins text-sm font-medium px-3 py-2 rounded-lg hover:bg-[#8AD5B7]/10"
+        className="group flex items-center gap-2 text-[#4B5551] hover:text-[#2F5A29] transition-all duration-300 font-poppins text-sm font-medium px-3 py-2 rounded-lg hover:bg-[#8AD5B7]/10"
       >
         <div className="relative">
           <Share2 className="w-4 h-4 transition-transform duration-300 group-hover:rotate-12" />
@@ -89,15 +91,15 @@ const ShareButton = ({ post }) => {
 
       {/* Enhanced Share Dropdown */}
       {isOpen && (
-        <div className="absolute bottom-full right-0 mb-3 bg-[#2E3734]/95 backdrop-blur-md border border-[#8AD5B7]/30 rounded-2xl shadow-2xl z-50 min-w-[220px] overflow-hidden">
+        <div className="absolute bottom-full right-0 mb-3 bg-white backdrop-blur-md border border-[#D5DDD9] rounded-2xl shadow-2xl z-50 min-w-[220px] overflow-hidden">
           <div className="p-1">
             {/* Email */}
             <button
               onClick={() => handleShare('email')}
-              className="w-full flex items-center gap-3 px-4 py-3 text-[#DCE2E2] hover:bg-[#8AD5B7]/10 rounded-xl transition-all duration-300 group/email"
+              className="w-full flex items-center gap-3 px-4 py-3 text-[#1F2624] hover:bg-[#8AD5B7]/10 rounded-xl transition-all duration-300 group/email"
             >
               <div className="w-8 h-8 bg-[#8AD5B7]/20 rounded-lg flex items-center justify-center group-hover/email:bg-[#8AD5B7]/30 transition-colors duration-300">
-                <Mail className="w-4 h-4 text-[#8AD5B7]" />
+                <Mail className="w-4 h-4 text-[#2F5A29]" />
               </div>
               <span className="text-sm font-poppins font-medium">Email Article</span>
             </button>
@@ -105,13 +107,13 @@ const ShareButton = ({ post }) => {
             {/* Copy Link */}
             <button
               onClick={() => handleShare('copy')}
-              className="w-full flex items-center gap-3 px-4 py-3 text-[#DCE2E2] hover:bg-[#8AD5B7]/10 rounded-xl transition-all duration-300 group/copy"
+              className="w-full flex items-center gap-3 px-4 py-3 text-[#1F2624] hover:bg-[#8AD5B7]/10 rounded-xl transition-all duration-300 group/copy"
             >
               <div className="w-8 h-8 bg-[#8AD5B7]/20 rounded-lg flex items-center justify-center group-hover/copy:bg-[#8AD5B7]/30 transition-colors duration-300">
                 {copied ? (
                   <Check className="w-4 h-4 text-green-400" />
                 ) : (
-                  <Copy className="w-4 h-4 text-[#8AD5B7]" />
+                  <Copy className="w-4 h-4 text-[#2F5A29]" />
                 )}
               </div>
               <span className="text-sm font-poppins font-medium">
@@ -428,12 +430,10 @@ const Page = ({
 
   // Animate the main heading with staggering text effect
   useEffect(() => {
-    createStaggeredTextAnimation(headingRef, { useIntersectionObserver: false });
   }, []);
 
   // Animate the inspection services heading with staggering text effect
   useEffect(() => {
-    createStaggeredTextAnimation(inspectionHeadingRef, { useIntersectionObserver: true });
   }, []);
 
   /**
@@ -487,46 +487,34 @@ const Page = ({
   const hasNoSearchResults = searchQuery.trim() && searchResults.length === 0 && !isSearching;
 
   return (
-    <div>
+    <main className="bg-[#F4F6F5] font-poppins text-[#1F2624]">
+      <PageHero compact actions={false} title="Blog and articles" text="Compliance updates and advice for New York property owners." img="/images/pages/permit-plan-review.avif" />
       {/* Main Blog Section */}
-      <section data-section="blog-articles" className="bg-[#2B3331] text-[#DCE2E2] py-16 md:py-24 lg:py-10 px-4 md:px-6 lg:px-12 xl:px-24 relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238AD5B7' fill-opacity='0.4'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}></div>
-        </div>
+      <section data-section="blog-articles" className="bg-[#F4F6F5] text-[#1F2624] px-5 py-10 lg:py-14 relative overflow-hidden">
 
-        <div className="container mx-auto max-w-7xl relative z-10">
+        <div className="mx-auto w-full lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] relative z-10">
 
           {/* Header Section with Title and Search */}
-          <div className="my-8 md:mb-16">
+          <div className="mb-8">
             {/* Main Heading */}
-            <div className="mb-6 lg:mb-8">
-              <h1 ref={headingRef} className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#DCE2E2] font-conthrax">
-                BLOG & ARTICLES
-              </h1>
-              <p className="text-[#89A096] text-lg md:text-xl mt-2 font-poppins">
-                Stay informed with the latest industry insights, compliance updates, and expert perspectives from PBS professionals
-              </p>
-            </div>
+            
 
             {/* Search Bar - Full Width Below Heading */}
             <div className="w-full">
               <div className="relative w-full">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#89A096] w-5 h-5" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#4B5551] w-5 h-5" />
                   <input
                     type="text"
-                    placeholder="Search articles, topics, or categories..."
+                    aria-label="Search" placeholder="Search articles, topics, or categories..."
                     value={searchQuery}
                     onChange={handleSearchChange}
-                    className="w-full pl-10 pr-10 py-3 bg-[#2E3734] border border-[#8AD5B7]/30 rounded-full text-[#DCE2E2] placeholder-[#89A096] focus:outline-none focus:border-[#8AD5B7] focus:ring-1 focus:ring-[#8AD5B7] transition-all font-poppins"
+                    className="w-full pl-10 pr-10 py-3 bg-white border border-[#8B9691] rounded-xl text-[#1F2624] placeholder-[#6B7671] focus:border-[#3F6F38] focus:outline focus:outline-2 focus:outline-[#8AD5B7] transition-all font-poppins"
                   />
                   {searchQuery && (
                     <button
-                      onClick={clearSearch}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#89A096] hover:text-[#8AD5B7] transition-colors"
+                      aria-label="Clear search" onClick={clearSearch}
+                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#4B5551] hover:text-[#2F5A29] transition-colors"
                     >
                       <X className="w-5 h-5" />
                     </button>
@@ -534,14 +522,14 @@ const Page = ({
                 </div>
                 {isSearching && (
                   <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#8AD5B7]"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-[#3F6F38]"></div>
                   </div>
                 )}
               </div>
 
               {/* Search Results Info */}
               {searchQuery && (
-                <div className="mt-3 text-sm text-[#89A096] font-poppins">
+                <div className="mt-3 text-sm text-[#4B5551] font-poppins">
                   {isSearching ? (
                     <span>Searching...</span>
                   ) : hasSearchResults ? (
@@ -558,10 +546,10 @@ const Page = ({
           {!searchQuery && (
             <div className="mb-8 md:mb-12">
               <div className="text-left mb-4">
-                <h3 className="text-xl md:text-2xl uppercase font-bold text-[#DCE2E2] mb-3 font-conthrax">
+                <h3 className="text-xl md:text-2xl font-bold text-[#1F2624] mb-3 font-poppins tracking-tight">
                   Explore Categories
                 </h3>
-                <p className="text-[#89A096] text-base md:text-lg font-poppins">
+                <p className="text-[#4B5551] text-base md:text-lg font-poppins">
                   Filter articles by topic to find exactly what you're looking for
                 </p>
               </div>
@@ -570,9 +558,9 @@ const Page = ({
                 {/* All Categories Button */}
                 <button
                   onClick={() => handleCategoryChange(null)}
-                  className={`px-6 py-3 rounded-xl text-sm md:text-base font-poppins font-medium transition-all duration-300 transform hover:scale-105 ${selectedCategory === null
-                    ? 'bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] text-[#1E2322] shadow-lg shadow-[#8AD5B7]/25'
-                    : 'bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 text-[#89A096] hover:bg-[#8AD5B7]/10 hover:border-[#8AD5B7]/40 hover:text-[#DCE2E2]'
+                  className={`min-h-11 px-4 py-2 rounded-xl text-[15px] font-poppins font-medium transition-all duration-300 transform  ${selectedCategory === null
+                    ? 'bg-[#2C3430] text-white'
+                    : 'bg-white backdrop-blur-sm border border-[#D5DDD9] text-[#4B5551] hover:bg-[#8AD5B7]/10 hover:border-[#D5DDD9] hover:text-[#1F2624]'
                     }`}
                 >
                   All Categories
@@ -583,9 +571,9 @@ const Page = ({
                   <button
                     key={category.id}
                     onClick={() => handleCategoryChange(category.id)}
-                    className={`px-6 py-3 rounded-xl text-sm md:text-base font-poppins font-medium transition-all duration-300 transform hover:scale-105 ${selectedCategory === category.id
-                      ? 'bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] text-[#1E2322] shadow-lg shadow-[#8AD5B7]/25'
-                      : 'bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 text-[#89A096] hover:bg-[#8AD5B7]/10 hover:border-[#8AD5B7]/40 hover:text-[#DCE2E2]'
+                    className={`min-h-11 px-4 py-2 rounded-xl text-[15px] font-poppins font-medium transition-all duration-300 transform  ${selectedCategory === category.id
+                      ? 'bg-[#2C3430] text-white'
+                      : 'bg-white backdrop-blur-sm border border-[#D5DDD9] text-[#4B5551] hover:bg-[#8AD5B7]/10 hover:border-[#D5DDD9] hover:text-[#1F2624]'
                       }`}
                   >
                     {category.name}
@@ -598,20 +586,20 @@ const Page = ({
 
           {/* Posts Grid */}
           <div
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
           >
             {/* Loading state */}
             {loading && (
               <div className="col-span-full text-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8AD5B7] mx-auto"></div>
-                <p className="text-[#89A096] mt-4">Loading posts...</p>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#3F6F38] mx-auto"></div>
+                <p className="text-[#4B5551] mt-4">Loading posts...</p>
               </div>
             )}
 
             {/* Error state */}
             {error && (
               <div className="col-span-full text-center py-12">
-                <p className="text-red-400 mb-4">{error}</p>
+                <p className="text-[#B42318] mb-4">{error}</p>
                 <button
                   onClick={() => window.location.reload()}
                   className="bg-[#8AD5B7] text-[#1E2322] px-4 py-2 rounded-lg hover:bg-[#8AD5B7]/80 transition"
@@ -624,7 +612,7 @@ const Page = ({
             {/* No search results */}
             {hasNoSearchResults && (
               <div className="col-span-full text-center py-12">
-                <div className="text-[#89A096] text-lg mb-4">
+                <div className="text-[#4B5551] text-lg mb-4">
                   <Search className="w-12 h-12 mx-auto mb-4 opacity-50" />
                   <p>No posts found matching "{searchQuery}"</p>
                   <p className="text-sm mt-2">Try different keywords or browse all categories</p>
@@ -641,85 +629,18 @@ const Page = ({
             {/* No posts found (non-search) */}
             {!searchQuery && !loading && !error && displayPosts.length === 0 && (
               <div className="col-span-full text-center py-12">
-                <p className="text-[#89A096] text-lg">No posts found in this category.</p>
+                <p className="text-[#4B5551] text-lg">No posts found in this category.</p>
               </div>
             )}
 
             {/* Posts Grid */}
-            {!loading && !error && displayPosts.map((post, index) => (
-              <div
-                key={post.id}
-                className="group relative bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 rounded-2xl overflow-hidden transition-all duration-500 hover:border-[#8AD5B7]/40 hover:shadow-2xl hover:shadow-[#8AD5B7]/10 hover:-translate-y-2"
-              >
-                {/* Image Container with Overlay */}
-                <div className="relative overflow-hidden">
-                  <BlogThumbnail post={post} />
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2E3734]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                  {/* Category Badge */}
-                  <div className="absolute top-4 right-4">
-                    <span className="inline-block px-3 py-1.5 bg-[#8AD5B7] text-[#1E2322] text-xs font-bold font-conthrax uppercase rounded-full shadow-lg">
-                      {post.category}
-                    </span>
-                  </div>
-
-                  {/* Date Badge
-                  <div className="absolute top-4 right-4">
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-[#2E3734]/90 backdrop-blur-sm border border-[#8AD5B7]/30 rounded-full">
-                      <CalendarDays className="w-3 h-3 text-[#8AD5B7]" />
-                      <span className="text-[#DCE2E2] text-xs font-poppins font-medium">
-                        {post.date}
-                      </span>
-                    </div>
-                  </div> */}
-                </div>
-
-                {/* Content Container */}
-                <div className="p-6 md:p-8">
-                  {/* Title */}
-                  <h2 className="text-xl font-bold text-[#DCE2E2] mb-4 font-poppins leading-tight line-clamp-3 group-hover:text-[#8AD5B7] transition-colors duration-300">
-                    {decodeHtmlEntities(post.title)}
-                  </h2>
-
-                  {/* Excerpt */}
-                  <p className="text-[#89A096] mb-6 font-poppins text-sm md:text-base leading-relaxed line-clamp-3">
-                    {decodeHtmlEntities(post.excerpt)}
-                  </p>
-
-                  {/* Action Buttons */}
-                  <div className="flex items-center justify-between">
-                    {/* Read More Button */}
-                    <button
-                      onClick={() => {
-                        console.log('Button clicked! Post slug:', post.slug);
-                        if (post.slug) {
-                          window.location.href = `/blog/${post.slug}`;
-                        } else {
-                          console.error('No slug found for post:', post.id);
-                        }
-                      }}
-                      className="group/btn flex items-center gap-3 text-[#8AD5B7] hover:text-[#DCE2E2] transition-all duration-300 font-poppins font-semibold"
-                    >
-                      {/* Enhanced Circular Icon */}
-                      <div className="relative w-12 h-12 bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] rounded-full flex items-center justify-center shadow-lg shadow-[#8AD5B7]/25 transition-all duration-300 group-hover/btn:scale-110 group-hover/btn:shadow-xl group-hover/btn:shadow-[#8AD5B7]/40">
-                        <ArrowRight className="w-5 h-5 text-[#1E2322] transform -rotate-45 transition-transform duration-300 group-hover/btn:rotate-0" />
-                      </div>
-                      <span className="font-semibold tracking-wide">Read Article</span>
-                    </button>
-
-                    {/* Share Button */}
-                    <ShareButton post={post} />
-                  </div>
-                </div>
-              </div>
-            ))}
+            {!loading && !error && displayPosts.map((post) => (<PostCard key={post.id} post={post} base="/blog" heading="h3" />))}
           </div>
 
           {/* Pagination Controls - Only show when not searching */}
           {!searchQuery && !loading && !error && totalPages > 1 && (
             <div className="flex justify-center mt-16 md:mt-20">
-              <div className="bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 rounded-2xl p-2 shadow-xl">
+              <div className="bg-white backdrop-blur-sm border border-[#D5DDD9] rounded-2xl p-2 shadow-xl">
                 <Pagination>
                   <PaginationContent className="gap-1">
                     <PaginationItem>
@@ -729,7 +650,7 @@ const Page = ({
                           e.preventDefault();
                           handlePageChange(currentPage - 1);
                         }}
-                        className="text-[#89A096] hover:bg-[#8AD5B7]/10 hover:text-[#DCE2E2] font-poppins rounded-xl transition-all duration-300 border-none"
+                        className="text-[#4B5551] hover:bg-[#8AD5B7]/10 hover:text-[#1F2624] font-poppins rounded-xl transition-all duration-300 border-none"
                         isActive={currentPage > 1}
                       />
                     </PaginationItem>
@@ -742,9 +663,9 @@ const Page = ({
                             e.preventDefault();
                             handlePageChange(index + 1);
                           }}
-                          className={`hover:bg-[#8AD5B7]/10 hover:text-[#DCE2E2] font-poppins rounded-xl transition-all duration-300 border-none ${currentPage === index + 1
-                            ? "bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] text-[#1E2322] hover:from-[#8AD5B7] hover:to-[#7AC5A7] shadow-lg shadow-[#8AD5B7]/25"
-                            : "text-[#89A096]"
+                          className={`hover:bg-[#8AD5B7]/10 hover:text-[#1F2624] font-poppins rounded-xl transition-all duration-300 border-none ${currentPage === index + 1
+                            ? "bg-[#2C3430] text-white hover:bg-[#2C3430] hover:text-white"
+                            : "text-[#4B5551]"
                             }`}
                         >
                           {index + 1}
@@ -759,7 +680,7 @@ const Page = ({
                           e.preventDefault();
                           handlePageChange(currentPage + 1);
                         }}
-                        className="text-[#89A096] hover:bg-[#8AD5B7]/10 hover:text-[#DCE2E2] font-poppins rounded-xl transition-all duration-300 border-none"
+                        className="text-[#4B5551] hover:bg-[#8AD5B7]/10 hover:text-[#1F2624] font-poppins rounded-xl transition-all duration-300 border-none"
                         isActive={currentPage < totalPages}
                       />
                     </PaginationItem>
@@ -772,35 +693,29 @@ const Page = ({
       </section>
 
       {/* Inspection Services Section */}
-      <section data-section="inspection-services" className="bg-[#2B3331] text-[#DCE2E2] px-4 md:px-6 lg:px-12 xl:px-24 relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238AD5B7' fill-opacity='0.4'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}></div>
-        </div>
+      <section data-section="inspection-services" className="bg-[#F4F6F5] text-[#1F2624] px-5 pb-14 relative overflow-hidden">
 
-        <div className="container mx-auto max-w-7xl relative z-10">
+        <div className="mx-auto w-full lg:w-[980px] xl:w-[1140px] 2xl:w-[1236px] 3xl:w-[1440px] relative z-10">
 
           {/* Header Section */}
-          <div className="my-8 md:mb-12">
+          <div className="mb-8">
             <div className="mb-6 lg:mb-8">
-              <h2 ref={inspectionHeadingRef} className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#DCE2E2] font-conthrax uppercase">
-                INSPECTION SERVICES
+              <h2 ref={inspectionHeadingRef} className="text-[28px] font-semibold sm:text-[34px] text-[#1F2624] font-poppins tracking-tight ">
+                Inspection articles
               </h2>
-              <p className="text-[#89A096] text-lg md:text-xl mt-2 font-poppins">
+              <p className="text-[#4B5551] text-lg md:text-xl mt-2 font-poppins">
                 Explore our comprehensive inspection services and stay updated with the latest industry insights and compliance requirements
               </p>
             </div>
           </div>
 
           {/* Inspection Subcategory Filter Buttons */}
-          <div className="mb-12 md:mb-16">
-            <div className="text-left mb-8">
-              <h3 className="text-xl md:text-2xl font-bold text-[#DCE2E2] mb-3 font-conthrax uppercase">
+          <div className="mb-8">
+            <div className="text-left mb-4">
+              <h3 className="text-xl md:text-2xl font-bold text-[#1F2624] mb-3 font-poppins tracking-tight ">
                 Filter by Service Type
               </h3>
-              <p className="text-[#89A096] text-base md:text-lg font-poppins">
+              <p className="text-[#4B5551] text-base md:text-lg font-poppins">
                 Choose a specific service category to view related articles and insights
               </p>
             </div>
@@ -808,9 +723,9 @@ const Page = ({
               {/* All Inspection Services Button */}
               <button
                 onClick={() => handleInspectionSubcategoryChange(null)}
-                className={`px-6 py-3 rounded-xl text-sm md:text-base font-poppins font-medium transition-all duration-300 transform hover:scale-105 ${selectedInspectionSubcategory === null
-                  ? 'bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] text-[#1E2322] shadow-lg shadow-[#8AD5B7]/25'
-                  : 'bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 text-[#89A096] hover:bg-[#8AD5B7]/10 hover:border-[#8AD5B7]/40 hover:text-[#DCE2E2]'
+                className={`min-h-11 px-4 py-2 rounded-xl text-[15px] font-poppins font-medium transition-all duration-300 transform  ${selectedInspectionSubcategory === null
+                  ? 'bg-[#2C3430] text-white'
+                  : 'bg-white backdrop-blur-sm border border-[#D5DDD9] text-[#4B5551] hover:bg-[#8AD5B7]/10 hover:border-[#D5DDD9] hover:text-[#1F2624]'
                   }`}
               >
                 All Services
@@ -821,9 +736,9 @@ const Page = ({
                 <button
                   key={subcategory.id}
                   onClick={() => handleInspectionSubcategoryChange(subcategory.id)}
-                  className={`px-6 py-3 rounded-xl text-sm md:text-base font-poppins font-medium transition-all duration-300 transform hover:scale-105 ${selectedInspectionSubcategory === subcategory.id
-                    ? 'bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] text-[#1E2322] shadow-lg shadow-[#8AD5B7]/25'
-                    : 'bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 text-[#89A096] hover:bg-[#8AD5B7]/10 hover:border-[#8AD5B7]/40 hover:text-[#DCE2E2]'
+                  className={`min-h-11 px-4 py-2 rounded-xl text-[15px] font-poppins font-medium transition-all duration-300 transform  ${selectedInspectionSubcategory === subcategory.id
+                    ? 'bg-[#2C3430] text-white'
+                    : 'bg-white backdrop-blur-sm border border-[#D5DDD9] text-[#4B5551] hover:bg-[#8AD5B7]/10 hover:border-[#D5DDD9] hover:text-[#1F2624]'
                     }`}
                 >
                   {subcategory.name}
@@ -834,19 +749,19 @@ const Page = ({
           </div>
 
           {/* Inspection Posts Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {/* Loading state */}
             {inspectionLoading && (
               <div className="col-span-full text-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8AD5B7] mx-auto"></div>
-                <p className="text-[#89A096] mt-4">Loading inspection posts...</p>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#3F6F38] mx-auto"></div>
+                <p className="text-[#4B5551] mt-4">Loading inspection posts...</p>
               </div>
             )}
 
             {/* Error state */}
             {inspectionError && (
               <div className="col-span-full text-center py-12">
-                <p className="text-red-400 mb-4">{inspectionError}</p>
+                <p className="text-[#B42318] mb-4">{inspectionError}</p>
                 <button
                   onClick={() => window.location.reload()}
                   className="bg-[#8AD5B7] text-[#1E2322] px-4 py-2 rounded-lg hover:bg-[#8AD5B7]/80 transition"
@@ -859,84 +774,17 @@ const Page = ({
             {/* No posts found */}
             {!inspectionLoading && !inspectionError && inspectionPosts.length === 0 && (
               <div className="col-span-full text-center py-12">
-                <p className="text-[#89A096] text-lg">No inspection posts found in this category.</p>
+                <p className="text-[#4B5551] text-lg">No inspection posts found in this category.</p>
               </div>
             )}
 
             {/* Inspection Posts Grid */}
-            {!inspectionLoading && !inspectionError && inspectionPosts.map((post, index) => (
-              <div
-                key={post.id}
-                className="group relative bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 rounded-2xl overflow-hidden transition-all duration-500 hover:border-[#8AD5B7]/40 hover:shadow-2xl hover:shadow-[#8AD5B7]/10 hover:-translate-y-2"
-              >
-                {/* Image Container with Overlay */}
-                <div className="relative overflow-hidden">
-                  <BlogThumbnail post={post} />
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2E3734]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                  {/* Category Badge */}
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-block px-3 py-1.5 bg-[#8AD5B7] text-[#1E2322] text-xs font-bold font-conthrax uppercase rounded-full shadow-lg">
-                      {post.category}
-                    </span>
-                  </div>
-
-                  {/* Date Badge
-                  <div className="absolute top-4 right-4">
-                    <div className="flex items-center gap-2 px-3 py-1.5 bg-[#2E3734]/90 backdrop-blur-sm border border-[#8AD5B7]/30 rounded-full">
-                      <CalendarDays className="w-3 h-3 text-[#8AD5B7]" />
-                      <span className="text-[#DCE2E2] text-xs font-poppins font-medium">
-                        {post.date}
-                      </span>
-                    </div>
-                  </div> */}
-                </div>
-
-                {/* Content Container */}
-                <div className="p-6 md:p-8">
-                  {/* Title */}
-                  <h3 className="text-xl font-bold text-[#DCE2E2] mb-4 font-poppins leading-tight line-clamp-3 group-hover:text-[#8AD5B7] transition-colors duration-300">
-                    {decodeHtmlEntities(post.title)}
-                  </h3>
-
-                  {/* Excerpt */}
-                  <p className="text-[#89A096] mb-6 font-poppins text-sm md:text-base leading-relaxed line-clamp-3">
-                    {decodeHtmlEntities(post.excerpt)}
-                  </p>
-
-                  {/* Action Buttons */}
-                  <div className="flex items-center justify-between">
-                    {/* Read More Button */}
-                    <button
-                      onClick={() => {
-                        console.log('Button clicked! Post slug:', post.slug);
-                        if (post.slug) {
-                          window.location.href = `/blog/${post.slug}`;
-                        } else {
-                          console.error('No slug found for post:', post.id);
-                        }
-                      }}
-                      className="group/btn flex items-center gap-3 text-[#8AD5B7] hover:text-[#DCE2E2] transition-all duration-300 font-poppins font-semibold"
-                    >
-                      {/* Enhanced Circular Icon */}
-                      <div className="relative w-12 h-12 bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] rounded-full flex items-center justify-center shadow-lg shadow-[#8AD5B7]/25 transition-all duration-300 group-hover/btn:scale-110 group-hover/btn:shadow-xl group-hover/btn:shadow-[#8AD5B7]/40">
-                        <ArrowRight className="w-5 h-5 text-[#1E2322] transform -rotate-45 transition-transform duration-300 group-hover/btn:rotate-0" />
-                      </div>
-                      <span className="font-semibold tracking-wide">Read Article</span>
-                    </button>
-
-                    {/* Share Button */}
-                    <ShareButton post={post} />
-                  </div>
-                </div>
-              </div>
-            ))}
+            {!inspectionLoading && !inspectionError && inspectionPosts.map((post) => (<PostCard key={post.id} post={post} base="/blog" heading="h3" />))}
 
             {/* Inspection Pagination Controls */}
             {!inspectionLoading && !inspectionError && inspectionTotalPages > 1 && (
               <div className="col-span-full flex justify-center my-16 md:mt-20">
-                <div className="bg-[#2E3734]/60 backdrop-blur-sm border border-[#8AD5B7]/20 rounded-2xl p-2 shadow-xl">
+                <div className="bg-white backdrop-blur-sm border border-[#D5DDD9] rounded-2xl p-2 shadow-xl">
                   <Pagination>
                     <PaginationContent className="gap-1">
                       <PaginationItem>
@@ -946,7 +794,7 @@ const Page = ({
                             e.preventDefault();
                             handleInspectionPageChange(inspectionCurrentPage - 1);
                           }}
-                          className="text-[#89A096] hover:bg-[#8AD5B7]/10 hover:text-[#DCE2E2] font-poppins rounded-xl transition-all duration-300 border-none"
+                          className="text-[#4B5551] hover:bg-[#8AD5B7]/10 hover:text-[#1F2624] font-poppins rounded-xl transition-all duration-300 border-none"
                           isActive={inspectionCurrentPage > 1}
                         />
                       </PaginationItem>
@@ -959,9 +807,9 @@ const Page = ({
                               e.preventDefault();
                               handleInspectionPageChange(index + 1);
                             }}
-                            className={`hover:bg-[#8AD5B7]/10 hover:text-[#DCE2E2] font-poppins rounded-xl transition-all duration-300 border-none ${inspectionCurrentPage === index + 1
-                              ? "bg-gradient-to-r from-[#8AD5B7] to-[#7AC5A7] text-[#1E2322] hover:from-[#8AD5B7] hover:to-[#7AC5A7] shadow-lg shadow-[#8AD5B7]/25"
-                              : "text-[#89A096]"
+                            className={`hover:bg-[#8AD5B7]/10 hover:text-[#1F2624] font-poppins rounded-xl transition-all duration-300 border-none ${inspectionCurrentPage === index + 1
+                              ? "bg-[#2C3430] text-white hover:bg-[#2C3430] hover:text-white"
+                              : "text-[#4B5551]"
                               }`}
                           >
                             {index + 1}
@@ -976,7 +824,7 @@ const Page = ({
                             e.preventDefault();
                             handleInspectionPageChange(inspectionCurrentPage + 1);
                           }}
-                          className="text-[#8AD5B7] hover:bg-[#8AD5B7]/10 hover:text-[#DCE2E2] font-poppins rounded-xl transition-all duration-300 border-none"
+                          className="text-[#2F5A29] hover:bg-[#8AD5B7]/10 hover:text-[#1F2624] font-poppins rounded-xl transition-all duration-300 border-none"
                           isActive={inspectionCurrentPage < inspectionTotalPages}
                         />
                       </PaginationItem>
@@ -988,7 +836,7 @@ const Page = ({
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 export default Page;

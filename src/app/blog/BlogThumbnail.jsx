@@ -1,7 +1,7 @@
 import CustomImage from "@/app/CustomImage";
 
 const CARD_CLASS =
-  "w-full h-48 md:h-56 object-cover transition-transform duration-700 group-hover:scale-110";
+  "w-full h-48 md:h-56 object-cover transition-transform duration-700 group-hover:scale-[1.03]";
 const FEATURED_CLASS = "w-full h-96 object-cover";
 
 /**
