@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { FILM } from "./film";
 
@@ -13,6 +13,22 @@ import { FILM } from "./film";
 export default function HeroVideo() {
   const video = useRef(null);
   const [started, setStarted] = useState(false);
+
+  const [stuck, setStuck] = useState(false);
+
+  // If the film has not moved 6 seconds after a tap, offer the direct link and note the
+  // player's state in the site's own access log (no personal details).
+  useEffect(() => {
+    if (!started) return;
+    const id = setTimeout(() => {
+      const el = video.current;
+      if (!el || el.currentTime > 0) return;
+      setStuck(true);
+      const state = `r${el.readyState}-n${el.networkState}-e${el.error?.code ?? 0}-p${el.paused ? 1 : 0}-w${window.innerWidth}`;
+      fetch(`/videos/pbs-rays-three-buildings.en.vtt?stalled=${state}`, { cache: "no-store" }).catch(() => {});
+    }, 6000);
+    return () => clearTimeout(id);
+  }, [started]);
 
   const play = (e) => {
     const el = video.current;
@@ -32,14 +48,14 @@ export default function HeroVideo() {
           ref={video}
           controls
           playsInline
-          preload="none"
+          preload="metadata"
           poster={FILM.thumbnail}
           width={1280}
           height={720}
           aria-label={FILM.title}
           className="absolute inset-0 h-full w-full"
         >
-          <source src={FILM.full} type="video/mp4" media="(min-width: 1024px)" />
+          <source src={FILM.full} type="video/mp4" media="(min-width: 1024px) and (hover: hover) and (pointer: fine)" />
           <source src={FILM.small} type="video/mp4" />
           <track kind="captions" src={FILM.captions} srcLang="en" label="English" />
         </video>
@@ -65,7 +81,7 @@ export default function HeroVideo() {
           </a>
         )}
       </div>
-      <p className="mt-3 text-[15px] lg:hidden">
+      <p className={`mt-3 text-[15px] ${stuck ? "" : "lg:hidden"}`}>
         <a href={FILM.small} className="py-0.5 text-[#8AD5B7] underline underline-offset-4">Trouble playing? Open the video</a>
       </p>
     </div>
