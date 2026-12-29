@@ -6,37 +6,35 @@ import { FILM } from "./film";
 
 /**
  * The PBS film in the homepage hero.
- * The <video> and its files are in the server's HTML, and the cover is a real link to the
- * film. A tap plays it in place; if this script never runs, or the browser refuses to
- * play in place (seen on an iPhone), the film opens on its own instead of doing nothing.
+ * The cover is a real link to the film. It plays in place when the browser has the film
+ * ready. Some iPhones drop it while the page loads (readyState 0, networkState 3) and then
+ * sit on the first frame forever, though the same file plays when opened directly. In that
+ * case we let the link open it.
  */
 export default function HeroVideo() {
   const video = useRef(null);
   const [started, setStarted] = useState(false);
 
-  const [stuck, setStuck] = useState(false);
+  const isTouch = () => window.matchMedia("(pointer: coarse)").matches;
 
-  // If the film has not moved 6 seconds after a tap, offer the direct link and note the
-  // player's state in the site's own access log (no personal details).
+  // Safety net: if it still has not moved a few seconds after the tap, open it directly.
   useEffect(() => {
     if (!started) return;
     const id = setTimeout(() => {
       const el = video.current;
       if (!el || el.currentTime > 0) return;
-      setStuck(true);
-      const state = `r${el.readyState}-n${el.networkState}-e${el.error?.code ?? 0}-p${el.paused ? 1 : 0}-w${window.innerWidth}`;
-      fetch(`/videos/pbs-rays-three-buildings.en.vtt?stalled=${state}`, { cache: "no-store" }).catch(() => {});
-    }, 6000);
+      if (isTouch() || el.networkState === 3) window.location.href = FILM.small;
+    }, 3500);
     return () => clearTimeout(id);
   }, [started]);
 
   const play = (e) => {
     const el = video.current;
-    const start = el?.play?.();
-    if (!start) return; // let the link open the film
+    const dropped = !el || el.networkState === 3 || el.error;
+    if (dropped || (isTouch() && el.readyState === 0)) return; // the link opens the film
     e.preventDefault();
     setStarted(true);
-    start.catch((err) => {
+    el.play().catch((err) => {
       if (err?.name !== "AbortError") window.location.href = FILM.small;
     });
   };
@@ -81,7 +79,7 @@ export default function HeroVideo() {
           </a>
         )}
       </div>
-      <p className={`mt-3 text-[15px] ${stuck ? "" : "lg:hidden"}`}>
+      <p className="mt-3 text-[15px] lg:hidden">
         <a href={FILM.small} className="py-0.5 text-[#8AD5B7] underline underline-offset-4">Trouble playing? Open the video</a>
       </p>
     </div>
